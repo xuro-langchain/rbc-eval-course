@@ -16,7 +16,7 @@ Finish [Session 0 · Setup](SESSION_0_setup.md). `scripts/check_setup.py` should
 
 | Part | Where |
 |---|---|
-| 1. The agent | LangSmith |
+| 1. The agent | LangSmith. To send your own request, `rbc-agents/` |
 | 2. The evaluations it has today | LangSmith |
 | 3. Four worked examples | `examples/` in this folder. We run one from `pantheon-platform/`, two from `rbc-agents/`, and create two in LangSmith |
 | 4. What is not evaluated yet | LangSmith |
@@ -29,6 +29,16 @@ Finish [Session 0 · Setup](SESSION_0_setup.md). `scripts/check_setup.py` should
 We read one Staging trace from top to bottom: the borrower's file, the Python that computes three ratios in a sandbox, the search of the credit policy, and the memo.
 
 To follow along: **Tracing**, then **Credit Memo Agent**, switch to **Staging**, open a trace.
+
+To send your own request to the agent in Staging, use [`examples/ask_agent.py`](examples/ask_agent.py). With a message, it sends that one request. With none, it starts a conversation in the terminal. The request becomes a thread in Staging, so the online evaluators score it.
+
+**In `rbc-agents/`:**
+
+```bash
+uv run --env-file .env python ../examples/ask_agent.py "Draft the credit memo for borrower B001."
+```
+
+**You should see** the memo after about a minute, and then the thread's ID.
 
 Background: [what the agent does](https://github.com/xuro-langchain/rbc-agents/blob/main/README.md#1-what-the-agent-does) and [how we evaluate it](https://github.com/xuro-langchain/rbc-agents/blob/main/README.md#2-how-we-evaluate-it), in the agent repository's README.
 
