@@ -9,7 +9,7 @@ Start with [COURSE.md](COURSE.md).
 ## The three folders
 
 ```
-rbc-eval-course/                 this repository: the course
+rbc-eval-course/           this repository: the course
 ├── COURSE.md              the outline
 ├── SESSION_0 … SESSION_6  setup, and a page for each session
 ├── examples/              the worked example evaluators from session 1
