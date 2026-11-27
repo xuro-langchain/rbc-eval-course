@@ -1,0 +1,5 @@
+# The two code repositories are cloned into this folder. Each has its own history.
+rbc-agents/
+pantheon-platform/
+__pycache__/
+.DS_Store
