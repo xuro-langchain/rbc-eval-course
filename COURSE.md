@@ -4,7 +4,7 @@ Six sessions over two weeks, using two demo agents and one demo registry.
 
 | Folder | Contents |
 |---|---|
-| `rbc-evals/`, this repository | The course: this outline, a page for each session, and the worked examples in [`examples/`](examples/) |
+| `rbc-eval-course/`, this repository | The course: this outline, a page for each session, and the worked examples in [`examples/`](examples/) |
 | [`rbc-agents/`](https://github.com/xuro-langchain/rbc-agents) | The credit memo agent, and the coding agent in [`src/creditlib_maintainer/`](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer) |
 | [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The policy, the gate, and the roles and access rules. Used in sessions 1, 2, 3 and 6 |
 

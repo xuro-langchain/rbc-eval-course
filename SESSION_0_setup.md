@@ -8,7 +8,7 @@ The series uses four shared resources:
 
 | Resource | What it is |
 |---|---|
-| This repository, `rbc-evals/` | The course: the outline, a page for each session, and the worked examples |
+| This repository, `rbc-eval-course/` | The course: the outline, a page for each session, and the worked examples |
 | The agent repository, [`rbc-agents/`](https://github.com/xuro-langchain/rbc-agents) | The two agents we evaluate: the credit memo agent and the coding agent |
 | The platform repository, [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The checks an agent has to pass before production |
 | One [LangSmith](https://smith.langchain.com) workspace | The agents' traces and scores |
@@ -23,7 +23,7 @@ LangChain has already set up the workspace and deployed the agent. No Docker or 
 |---|---|
 | 1. Accept the invitations | Email and browser |
 | 2. Install git and uv | Terminal |
-| 3. Get the code | Terminal: `rbc-evals/` |
+| 3. Get the code | Terminal: `rbc-eval-course/` |
 | 4. Install and run the tests | Terminal: `rbc-agents/` |
 | 5. Connect to LangSmith | LangSmith, then `rbc-agents/` |
 | 6. Check your setup | Terminal: `rbc-agents/` |
@@ -41,7 +41,7 @@ LangChain sends you four invitations by email:
 | The platform repository | GitHub | The same |
 | The LangSmith workspace | LangSmith | Open the email and follow the link to join. Sign in with the email address that the invitation went to |
 
-If you can't find the GitHub emails, you can also accept at <https://github.com/xuro-langchain/rbc-evals/invitations>, <https://github.com/xuro-langchain/rbc-agents/invitations> and <https://github.com/xuro-langchain/rbc-pantheon-platform/invitations>.
+If you can't find the GitHub emails, you can also accept at <https://github.com/xuro-langchain/rbc-eval-course/invitations>, <https://github.com/xuro-langchain/rbc-agents/invitations> and <https://github.com/xuro-langchain/rbc-pantheon-platform/invitations>.
 
 **You should see:** the three repositories open in your browser without a "404" page, and LangSmith opens with the name of the series workspace in the top left corner.
 
@@ -69,8 +69,8 @@ On Windows, or if you prefer another way to install it, see the [uv installation
 Clone this repository, and then clone the two code repositories into it:
 
 ```bash
-git clone https://github.com/xuro-langchain/rbc-evals.git
-cd rbc-evals
+git clone https://github.com/xuro-langchain/rbc-eval-course.git
+cd rbc-eval-course
 git clone https://github.com/xuro-langchain/rbc-agents.git
 git clone https://github.com/xuro-langchain/rbc-pantheon-platform.git pantheon-platform
 ```
