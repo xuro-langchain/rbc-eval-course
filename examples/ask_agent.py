@@ -29,6 +29,9 @@ if len(sys.argv) > 1:
     ask(" ".join(sys.argv[1:]))
 else:
     print("Type a message for the agent. An empty line ends the conversation.")
-    while message := input("> ").strip():
-        ask(message)
+    try:
+        while message := input("> ").strip():
+            ask(message)
+    except (EOFError, KeyboardInterrupt):   # Ctrl-D or Ctrl-C ends the conversation too.
+        print()
 print(f"Thread {thread['thread_id']}. Find it in LangSmith: Tracing, Credit Memo Agent, Staging, Threads.")
