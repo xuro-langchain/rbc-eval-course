@@ -10,12 +10,10 @@ Each run of the script is one thread in Staging, so the online evaluators score 
 import pathlib
 import sys
 
-from langgraph_sdk import get_sync_client
-
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "rbc-agents" / "scripts"))
-from traffic import deployment_url  # noqa: E402
+from traffic import deployment_client  # noqa: E402
 
-client = get_sync_client(url=deployment_url("staging"))
+client = deployment_client("staging")
 thread = client.threads.create(metadata={"line_of_business": "commercial_banking", "source": "ask_agent"})
 
 
