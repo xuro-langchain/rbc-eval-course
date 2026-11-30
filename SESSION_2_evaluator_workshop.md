@@ -108,8 +108,8 @@ Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-eval
 We review each evaluator's results in an annotation queue.
 
 1. In the agent's Staging environment, filter the runs by your evaluator's score, and select runs that it failed and runs that it passed.
-2. Add them to the annotation queue `session-2-review`. LangChain creates the queue before the session.
-3. Open **Annotation Queues**, then `session-2-review`. For each run, read the memo and record your own verdict.
+2. Add them to the annotation queue `credit-memo: alignment review`. LangChain creates the queue before the session, and it is on the Credit Memo Agent's page.
+3. Open **Annotation Queues**, then `credit-memo: alignment review`. For each run, read the memo and record your own verdict.
 4. Where your verdict and the evaluator's differ, decide which is wrong. Change the evaluator and run it again.
 
 ### 4. Align the judge
