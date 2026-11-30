@@ -112,18 +112,21 @@ We review each evaluator's results in an annotation queue.
 3. Open **Annotation Queues**, then `credit-memo: alignment review`. For each run, read the memo and the evaluator's score. Set `evaluator_is_right` to 1 if the evaluator is right about this run, and to 0 if it is wrong. In the note, name the evaluator and say why.
 4. For each run with a 0, change the evaluator and run it again.
 
-This queue is for your own evaluators. The fair-lending judge has its own queue, which part 4 uses.
+This queue is for the evaluators that you made in part 2. The fair-lending judge is not reviewed here: it has its own queue, and part 4 fills it in a different way.
 
 ### 4. Align the judge
 
 For an LLM judge, LangSmith has a flow made for this comparison. We do it together on the fair-lending judge, which LangChain made before the session and which has already scored the Staging memos. A judge that you made in part 2 aligns the same way, once it has scored enough memos to compare.
 
-1. Open the fair-lending judge under **Evaluators**, and choose **Add To Queue** under **Alignment Queue**. The Staging runs open with the judge's filter applied.
-2. Choose the runs where your verdict teaches the most. Filter to the runs that the judge failed and select some. Then filter to the runs that it passed, and select some that you would question.
-3. Choose **Annotate for alignment**. The runs go to the judge's alignment queue.
-4. In the queue, give your own verdict on each run, write one sentence of reasoning, and choose **Add to correction dataset**. This is the judge's reference dataset.
-5. Open the judge in the Evaluator Playground and start alignment. It shows the runs where the judge and the labels disagree.
-6. Change the prompt where the judge is wrong.
+The judge has its own queue, which LangSmith made when alignment was turned on. Its name starts with `Evaluator: credit-memo-staging:fair_lending`. Runs reach it only through the judge's page, in the steps below. **Add to Annotation Queue** on the Tracing screen is for other queues, such as the one in part 3, and a run that you add there does not count towards alignment.
+
+1. Open **Evaluators**, and then the judge `fair_lending`.
+2. Under **Alignment Queue**, choose **Add To Queue**. The Staging runs open with the judge's filter applied, and a banner says **Start aligning**.
+3. Choose the runs where your verdict teaches the most. Filter to the runs that the judge failed (feedback `fair_lending` is 0) and select some. Then filter to the runs that it passed (feedback `fair_lending` is 1), and select some that you would question.
+4. Choose **Annotate for alignment**. This button shows only in this view. The runs go to the judge's alignment queue, and the queue opens.
+5. For each run, set `fair_lending` to your own verdict: 1 if the memo follows the fair-lending rule, and 0 if it mentions a personal characteristic of an owner. Write one sentence of reasoning, and choose **Add to correction dataset**. This is the judge's reference dataset.
+6. Open the judge in the Evaluator Playground and start alignment. It shows the runs where the judge and your labels disagree.
+7. Change the prompt where the judge is wrong.
 
 **Keep the queue filled**
 
