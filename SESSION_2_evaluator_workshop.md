@@ -35,7 +35,7 @@ In LangSmith, name what you create `<feedback key>_<your-name>`, for example `po
 
 ### 1. Ideas
 
-We go through the ideas. For each one we ask two questions: could it pass a bad memo, and could it fail a good one? We pick the ones to build.
+We review the proposed evaluators and choose the ones to test.
 
 ### 2. Build and run
 
