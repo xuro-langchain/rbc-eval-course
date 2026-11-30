@@ -13,8 +13,9 @@ Week 1, Wednesday. RBC brings evaluator ideas, and we work through them live: bu
 
 - Your proposed evaluators, from the exercise for session 2
 - `git pull` in this folder, in `rbc-agents/` and in `pantheon-platform/`
+- `YOUR_NAME` in both `.env` files, from Session 0, step 5. The scripts in this session put your name on what they create
 
-Name everything you create `<feedback key>_<your-name>`, for example `policy_applied_priya`.
+In LangSmith, name what you create `<feedback key>_<your-name>`, for example `policy_applied_priya`.
 
 ## Where we work
 
@@ -26,8 +27,8 @@ Name everything you create `<feedback key>_<your-name>`, for example `policy_app
 | 2. Build and run: offline evaluator | `rbc-agents/`. The agent's team owns the offline evaluators, next to the dataset they score |
 | 3. Review | LangSmith |
 | 4. Align the judge | LangSmith |
-| 5. Propose your evaluator | `pantheon-platform/`, and a pull request on GitHub |
-| Exercise for session 3 | Pull requests in the agent repository on GitHub, then `pantheon-platform/` or `rbc-agents/` to score them |
+| 5. Propose your evaluator | `pantheon-platform/`, then GitHub |
+| Exercise for session 3 | Pull requests in the agent repository on GitHub, then `pantheon-platform/` to score them |
 
 ## Agenda
 
@@ -41,37 +42,19 @@ We build on **Staging**, where an Evaluator can read every trace. In Production 
 
 **Code evaluator, no reference**
 
-You write, try and propose a code evaluator in the platform repository.
-
-1. Make a branch and a folder.
-
-   **In `pantheon-platform/`:**
-
-   ```bash
-   git switch -c <your-name>/evaluator
-   mkdir -p evaluators/proposed/<your-name>
-   ```
-
-2. Write your evaluator in `pantheon-platform/evaluators/proposed/<your-name>/<feedback_key>.py`. It needs one function, `perform_eval(run, example=None)`, that returns `{"<feedback_key>": <score>}`. The memo is in `run["outputs"]["structured_response"]`. Here is the shape:
-
-   ```python
-   def perform_eval(run, example=None):
-       memo = run["outputs"]["structured_response"]
-       passed = ...   # Your check goes here.
-       return {"policy_applied_<your-name>": passed}
-   ```
-
-   [`examples/ratios_in_range.py`](examples/ratios_in_range.py) is a working example. Keep each constant that the function needs inside the function, as the example does: some ways of creating an evaluator send LangSmith only the function.
-
-3. Run it on real Staging runs. The command reads runs and prints your scores, and it writes nothing to LangSmith.
+1. Choose a feedback key, such as `declines_when_required`, and start your evaluator from the template.
 
    **In `pantheon-platform/`:**
 
    ```bash
    uv sync
-   uv run --env-file .env python try_evaluator.py evaluators/proposed/<your-name>/<feedback_key>.py \
-       --project credit-memo-staging
+   uv run --env-file .env python ../examples/new_evaluator.py code <feedback_key>
    ```
+
+   **You should see** the name of your branch, the file that the script created, and the command for step 3.
+
+2. Open the file and write your check where the comment says. The lines above it read each field of the memo for you.
+3. Run the command that step 1 printed. It runs your check on real Staging runs, and it writes nothing to LangSmith.
 
    **You should see** a mean score, and a list of the runs that failed. Open one failing run in LangSmith and check that the memo is wrong.
 
@@ -104,14 +87,18 @@ Docs: [LLM-as-a-judge evaluators](https://docs.langchain.com/langsmith/online-ev
 
 **Offline evaluator, with a reference**
 
-1. Write a function like the ones in [`rbc-agents/evals/evaluators.py`](https://github.com/xuro-langchain/rbc-agents/blob/main/evals/evaluators.py): it takes `outputs` and `reference_outputs` and returns `True` or `False`.
-2. Score an existing experiment with it. [`examples/fiscal_year_matches.py`](examples/fiscal_year_matches.py) shows how, and you run your copy the same way.
+1. Choose a feedback key, and start your evaluator from the template.
 
    **In `rbc-agents/`:**
 
    ```bash
-   uv run --env-file .env python <your file> "<the experiment's name>"
+   uv run --env-file .env python ../examples/new_evaluator.py offline <feedback_key>
    ```
+
+2. Open the file that the script created, and write your comparison. The function gets the memo and its reference memo.
+3. Run the command that step 1 printed. It adds your score to the newest experiment on `main`, and no agent runs.
+
+   **You should see** a line such as `<feedback_key>_<your-name> on credit-memo-main-…: 44 of 48 runs`, and a new score column on that experiment in LangSmith.
 
 ### 3. Review
 
@@ -147,34 +134,32 @@ Docs: [align an evaluator with human feedback](https://docs.langchain.com/langsm
 
 ### 5. Propose your evaluator
 
-Open a pull request against the platform repository with your code evaluator.
-
 **In `pantheon-platform/`:**
 
 ```bash
-git add evaluators/proposed/<your-name>
-git commit -m "Propose <feedback_key>"
-git push origin <your-name>/evaluator
+uv run --env-file .env python ../examples/new_evaluator.py propose
 ```
 
-Open the pull request on GitHub. In the description, say what the evaluator finds and how many Staging runs fail it. [`pantheon-platform/CONTRIBUTING.md`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/CONTRIBUTING.md) says what the platform team does with it.
+The script commits your code evaluators and pushes your branch. Open the link that it prints, and create the pull request.
 
 ## Exercise for session 3
 
-Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose an improvement to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
+Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose a fix to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
 
-1. Open each pull request and read the gate's comment. It links to that version's experiment.
-2. Score the three experiments with your evaluators. An experiment is a project, so `try_evaluator.py` reads it by name.
+The gate ran each fix on the certification dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks.
+
+1. Open each pull request and read the gate's comment.
+2. Add your scores to the experiments.
 
    **In `pantheon-platform/`:**
 
    ```bash
-   uv run --env-file .env python try_evaluator.py evaluators/proposed/<your-name>/<feedback_key>.py \
-       --project "<the experiment's name>"
+   uv run --env-file .env python ../examples/score_candidates.py
    ```
 
-   For an offline evaluator, use `evaluate("<the experiment's name>", evaluators=[...])`, as in [`examples/fiscal_year_matches.py`](examples/fiscal_year_matches.py), and run it in `rbc-agents/`.
-3. Recommend the one you would merge, and bring the scores behind it.
+   **You should see** one table, with a row for each of your evaluators and a column for `main` and for each fix. Each experiment in LangSmith now has your scores too, as new columns: open **Datasets & Experiments**, then `credit-memo-certification`.
+
+3. Recommend the fix you would merge, and bring the table.
 
 Decide from the scores before you read the code.
 

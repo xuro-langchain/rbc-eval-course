@@ -115,11 +115,15 @@ Both go in a file named `.env`.
 cp .env.example .env
 ```
 
-Open `rbc-agents/.env` and fill in the first two settings. Every other line stays as it is, including the empty `ANTHROPIC_API_KEY`.
+Open `rbc-agents/.env` and fill in the first two settings. Then add one line at the end, with your first name in lower case as one word. The scripts in the sessions put this name on the branches and files they create for you, so that your work stays apart from everyone else's. Every other line stays as it is, including the empty `ANTHROPIC_API_KEY`.
 
 ```bash
 LANGSMITH_API_KEY=<the key that you copied>
 LANGSMITH_WORKSPACE_ID=<the workspace ID>
+```
+
+```bash
+YOUR_NAME=<your first name>
 ```
 
 The platform repository uses the same file, so we copy it there too.
