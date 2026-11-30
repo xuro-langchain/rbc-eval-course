@@ -114,7 +114,7 @@ We review each evaluator's results in an annotation queue.
 
 ### 4. Align the judge
 
-For an LLM judge, LangSmith has a flow made for this comparison.
+For an LLM judge, LangSmith has a flow made for this comparison. We do it together on the fair-lending judge, which LangChain made before the session and which has already scored the Staging memos. A judge that you made in part 2 aligns the same way, once it has scored enough memos to compare.
 
 1. Open the fair-lending judge under **Evaluators**, and choose **Add To Queue** under **Alignment Queue**. The Staging runs open with the judge's filter applied.
 2. Choose the runs where your verdict teaches the most. Filter to the runs that the judge failed and select some. Then filter to the runs that it passed, and select some that you would question.
