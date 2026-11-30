@@ -5,7 +5,7 @@ Week 1, Wednesday. RBC brings evaluator ideas, and we work through them live: bu
 ## Goals
 
 - Turn an idea into an evaluator that runs on real Staging traffic
-- Review its results in an annotation queue, and fix it where it is wrong
+- Review its results, and fix it where it is wrong
 - Align an LLM judge with a person's verdicts
 - Propose an evaluator to the platform team
 
@@ -105,20 +105,17 @@ Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-eval
 
 ### 3. Review
 
-We review each evaluator's results in an annotation queue.
+We read what each evaluator scored before we rely on it.
 
-1. In the agent's Staging environment, filter the runs by your evaluator's score, and select runs that it failed and runs that it passed.
-2. Add them to the annotation queue `credit-memo: alignment review`. LangChain creates the queue before the session, and it is on the Credit Memo Agent's page.
-3. Open **Annotation Queues**, then `credit-memo: alignment review`. For each run, read the memo and the evaluator's score. Set `evaluator_is_right` to 1 if the evaluator is right about this run, and to 0 if it is wrong. In the note, name the evaluator and say why.
-4. For each run with a 0, change the evaluator and run it again.
-
-This queue is for the evaluators that you made in part 2. The fair-lending judge is not reviewed here: it has its own queue, and part 4 fills it in a different way.
+1. In the agent's Staging environment, filter the runs by your evaluator's score.
+2. Open some runs that it failed and some that it passed. For each one, read the memo and decide if the evaluator is right.
+3. Where the evaluator is wrong, change it and run it again.
 
 ### 4. Align the judge
 
 For an LLM judge, LangSmith has a flow made for this comparison. We do it together on the fair-lending judge, which LangChain made before the session and which has already scored the Staging memos. A judge that you made in part 2 aligns the same way, once it has scored enough memos to compare.
 
-The judge has its own queue, which LangSmith made when alignment was turned on. Its name starts with `Evaluator: credit-memo-staging:fair_lending`. Runs reach it only through the judge's page, in the steps below. **Add to Annotation Queue** on the Tracing screen is for other queues, such as the one in part 3, and a run that you add there does not count towards alignment.
+The judge has an alignment queue, which LangSmith made when alignment was turned on. Its name starts with `Evaluator: credit-memo-staging:fair_lending`. Runs reach it from the judge's page, in the steps below. **Add to Annotation Queue** on the Tracing screen does not offer **Annotate for alignment**, so start from the judge.
 
 1. Open **Evaluators**, and then the judge `fair_lending`.
 2. Under **Alignment Queue**, choose **Add To Queue**. The Staging runs open with the judge's filter applied, and a banner says **Start aligning**.
