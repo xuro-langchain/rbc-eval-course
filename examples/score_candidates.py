@@ -84,18 +84,22 @@ def trajectory_scores(client: Client, experiment, functions: list) -> dict[str, 
     return scores
 
 
-def keep_newest(client: Client, experiment, keys: list[str]) -> None:
-    """Running the script again adds each score again. Keep the newest of each, so that the column is this run's scores."""
-    client.flush()
+def scores_so_far(client: Client, experiment) -> list:
+    """Each score that the experiment's memos have now, before this run adds its own."""
     runs = [run.id for run in client.list_runs(project_id=experiment.id, is_root=True, select=["id"])]
-    seen, older = set(), []
-    for start in range(0, len(runs), 50):
-        scores = sorted(client.list_feedback(run_ids=runs[start:start + 50], feedback_key=keys), key=lambda s: s.created_at, reverse=True)
-        for score in scores:
-            older.append(score.id) if (score.run_id, score.key) in seen else seen.add((score.run_id, score.key))
+    return [score for start in range(0, len(runs), 50) for score in client.list_feedback(run_ids=runs[start:start + 50])]
+
+
+def remove_earlier(client: Client, experiment, earlier: list, keys: list[str]) -> None:
+    """Running the script again adds each score again. Remove the scores that an earlier run gave for the same keys.
+
+    `earlier` is read before this run scores anything. A new score takes a moment to show in a listing, so a listing
+    made afterwards cannot tell the two runs apart.
+    """
     try:
-        for score_id in older:
-            client.delete_feedback(score_id)
+        for score in earlier:
+            if score.key in keys:
+                client.delete_feedback(score.id)
     except Exception as error:
         print(f"  An earlier run's scores are still on {experiment.name}, so its column mixes both runs: {str(error)[-120:]}")
 
@@ -142,6 +146,7 @@ def main() -> None:
         experiment = matching[-1]
         columns.append(branch)
         print(f"{branch}: scoring {experiment.name}, on dataset version {(experiment.metadata or {}).get('dataset_tag')}")
+        earlier = scores_so_far(client, experiment)
         scores: dict[str, list[float]] = {}
         for row in evaluate(experiment.name, evaluators=yours) if yours else []:
             for result in row["evaluation_results"]["results"]:
@@ -149,8 +154,7 @@ def main() -> None:
                     scores.setdefault(result.key, []).append(float(result.score))
         if on_trajectories:
             scores.update(trajectory_scores(client, experiment, on_trajectories))
-        if scores:
-            keep_newest(client, experiment, list(scores))
+        remove_earlier(client, experiment, earlier, list(scores))
         for key, values in scores.items():
             table.setdefault(key, {})[branch] = f"{sum(values) / len(values):.2f} of {len(values)}"
 
