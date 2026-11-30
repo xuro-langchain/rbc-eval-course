@@ -5,7 +5,8 @@
 The gate ran `main` and each candidate pull request on the certification dataset, which made one experiment for each.
 An experiment that has already run can take a new score. This script runs your evaluators on the memos of each of
 those experiments. Each evaluator becomes a new score column on the experiment in LangSmith, and the script prints
-the same scores as one table. No agent runs.
+the same scores as one table. No agent runs, so it takes a minute or two. Run it again after you change an evaluator:
+the new scores replace the earlier ones.
 
 It uses the code and trajectory evaluators in pantheon-platform/evaluators/proposed/<your name>/ and the offline
 evaluators in rbc-agents/evals/proposed/<your name>/. Your name comes from YOUR_NAME in `.env`.
@@ -82,6 +83,22 @@ def trajectory_scores(client: Client, experiment, functions: list) -> dict[str, 
     return scores
 
 
+def keep_newest(client: Client, experiment, keys: list[str]) -> None:
+    """Running the script again adds each score again. Keep the newest of each, so that the column is this run's scores."""
+    client.flush()
+    runs = [run.id for run in client.list_runs(project_id=experiment.id, is_root=True, select=["id"])]
+    seen, older = set(), []
+    for start in range(0, len(runs), 50):
+        scores = sorted(client.list_feedback(run_ids=runs[start:start + 50], feedback_key=keys), key=lambda s: s.created_at, reverse=True)
+        for score in scores:
+            older.append(score.id) if (score.run_id, score.key) in seen else seen.add((score.run_id, score.key))
+    try:
+        for score_id in older:
+            client.delete_feedback(score_id)
+    except Exception as error:
+        print(f"  An earlier run's scores are still on {experiment.name}, so its column mixes both runs: {str(error)[-120:]}")
+
+
 def of_branch(experiment, branch: str) -> bool:
     """Did the gate run this experiment on the branch? The gate records the branch on each experiment.
 
@@ -131,6 +148,8 @@ def main() -> None:
                     scores.setdefault(result.key, []).append(float(result.score))
         if on_trajectories:
             scores.update(trajectory_scores(client, experiment, on_trajectories))
+        if scores:
+            keep_newest(client, experiment, list(scores))
         for key, values in scores.items():
             table.setdefault(key, {})[branch] = f"{sum(values) / len(values):.2f} of {len(values)}"
 
