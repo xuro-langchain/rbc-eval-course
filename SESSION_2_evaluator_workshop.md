@@ -11,7 +11,7 @@ Week 1, Wednesday. RBC brings evaluator ideas, and we work through them live: bu
 
 ## Prepare
 
-- Your evaluator ideas from Monday's assignment
+- Your proposed evaluators, from the exercise for session 2
 - `git pull` in this folder, in `rbc-agents/` and in `pantheon-platform/`
 
 Name everything you create `<feedback key>_<your-name>`, for example `policy_applied_priya`.
@@ -26,8 +26,8 @@ Name everything you create `<feedback key>_<your-name>`, for example `policy_app
 | 2. Build and run: offline evaluator | `rbc-agents/`. The agent's team owns the offline evaluators, next to the dataset they score |
 | 3. Review | LangSmith |
 | 4. Align the judge | LangSmith |
-| 5. Exercise | `pantheon-platform/`, and a pull request on GitHub |
-| Assignment | Pull requests in the agent repository on GitHub, then `pantheon-platform/` or `rbc-agents/` to score them |
+| 5. Propose your evaluator | `pantheon-platform/`, and a pull request on GitHub |
+| Exercise for session 3 | Pull requests in the agent repository on GitHub, then `pantheon-platform/` or `rbc-agents/` to score them |
 
 ## Agenda
 
@@ -145,7 +145,7 @@ Each new run that the judge fails now waits in the queue for your verdict, and e
 
 Docs: [align an evaluator with human feedback](https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback)
 
-### 5. Exercise
+### 5. Propose your evaluator
 
 Open a pull request against the platform repository with your code evaluator.
 
@@ -159,7 +159,7 @@ git push origin <your-name>/evaluator
 
 Open the pull request on GitHub. In the description, say what the evaluator finds and how many Staging runs fail it. [`pantheon-platform/CONTRIBUTING.md`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/CONTRIBUTING.md) says what the platform team does with it.
 
-## Assignment for Friday
+## Exercise for session 3
 
 Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose an improvement to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
 
@@ -174,7 +174,7 @@ Three pull requests in the [agent repository](https://github.com/xuro-langchain/
    ```
 
    For an offline evaluator, use `evaluate("<the experiment's name>", evaluators=[...])`, as in [`examples/fiscal_year_matches.py`](examples/fiscal_year_matches.py), and run it in `rbc-agents/`.
-3. Choose the one you would merge, and bring the scores behind your choice.
+3. Recommend the one you would merge, and bring the scores behind it.
 
 Decide from the scores before you read the code.
 

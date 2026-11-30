@@ -8,7 +8,7 @@ Week 2, Monday. LangChain presents, and RBC follows along.
 - See one task written and run from start to finish
 - Know why a coding agent needs this kind of evaluation
 - Know what `creditlib-maintainer` does, and read one trial of its suite
-- Leave with the assignment: task ideas for Wednesday
+- Start the exercise for session 5: propose Harbor tasks for the credit memo agent
 
 ## Prepare
 
@@ -23,7 +23,7 @@ Everything in the terminal this week happens in `rbc-agents/`. A Harbor task tes
 | 1. Harbor | `rbc-agents/harbor/` |
 | 2. A worked example | `rbc-agents/`, then LangSmith |
 | 3. The coding agent | `rbc-agents/src/creditlib_maintainer/` and `rbc-agents/harbor/tasks/maintenance/`, then LangSmith |
-| Assignment | `rbc-agents/data/borrowers.json` |
+| Exercise for session 5 | `rbc-agents/data/borrowers.json` |
 
 ## Agenda
 
@@ -73,9 +73,9 @@ harbor/run.sh maintenance
 
 **The agent in LangSmith.** The agent is registered as a Coding agent. Its page lists a thread for each issue it worked on, with the cost of the thread and the pull request it produced.
 
-## Assignment for Wednesday
+## Exercise for session 5
 
-Bring ideas for Harbor tasks for the credit memo agent. For each, write down:
+Propose Harbor tasks for the credit memo agent. For each, write down:
 
 - **Borrower**: which one, from [`rbc-agents/data/borrowers.json`](https://github.com/xuro-langchain/rbc-agents/blob/main/data/borrowers.json), and why it is different from the borrowers in the starter suite
 - **Expected result**: what a correct memo says for that borrower

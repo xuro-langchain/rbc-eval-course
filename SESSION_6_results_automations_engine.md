@@ -12,7 +12,7 @@ Week 2, Friday. LangChain presents the reference tasks and the candidates' score
 ## Prepare
 
 - Your tasks from Wednesday, and what they showed
-- Your choice from Wednesday's assignment: which coding-agent pull request you would merge
+- Your recommendation from the exercise for session 6: which coding-agent pull request you would merge
 
 ## Where we work
 

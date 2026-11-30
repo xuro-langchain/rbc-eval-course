@@ -11,7 +11,7 @@ Week 1, Friday. LangChain presents the reference evaluators and the candidates' 
 
 ## Prepare
 
-Your choice from Wednesday's assignment: which of the three pull requests you would merge, and the scores behind it.
+Your recommendation from the exercise for session 3: which of the three pull requests you would merge, and the scores behind it.
 
 ## Where we work
 

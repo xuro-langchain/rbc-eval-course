@@ -10,7 +10,7 @@ Week 2, Wednesday. RBC brings task ideas, and we work through some of them live:
 
 ## Prepare
 
-- Your task ideas from Monday's assignment
+- Your proposed Harbor tasks, from the exercise for session 5
 - `git pull` in this folder and in `rbc-agents/`
 
 ## Where we work
@@ -22,8 +22,8 @@ Everything in the terminal happens in `rbc-agents/`. The platform repository is 
 | 1. Ideas | Discussion, and `rbc-agents/data/borrowers.json` |
 | 2. Write and run | `rbc-agents/harbor/tasks/<your-name>/`, and a pull request in the agent repository on GitHub |
 | 3. Tune | LangSmith, and `rbc-agents/harbor/tasks/<your-name>/` |
-| 4. Exercise | Your pull request on GitHub |
-| Assignment | Pull requests in the agent repository on GitHub, and LangSmith |
+| 4. Your pull request | Your pull request on GitHub |
+| Exercise for session 6 | Pull requests in the agent repository on GitHub, and LangSmith |
 
 ## Agenda
 
@@ -66,18 +66,18 @@ A task can be wrong in the same way an evaluator can. We check each task before 
 3. If the task was wrong, fix `tests/expected.json`, push, and read the new comment.
 4. If every task passes, add a borrower that differs from these in another way, and run again.
 
-### 4. Exercise
+### 4. Your pull request
 
 Leave your pull request open, with tasks whose results you can explain.
 
-## Assignment for Friday
+## Exercise for session 6
 
-The assignment is about the coding agent. Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose an improvement to it: `maintainer/prompt-notes`, `maintainer/guide` and `maintainer/reviewer`.
+This exercise is about the coding agent. Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose an improvement to it: `maintainer/prompt-notes`, `maintainer/guide` and `maintainer/reviewer`.
 
 1. Read the gate's comment on each.
 2. In LangSmith, open **Datasets & Experiments**, then `creditlib-maintainer-harbor-maintenance`, and compare the three experiments.
 3. Open the Creditlib Maintainer agent and look at what its runs cost.
-4. Choose the one you would merge. Bring your choice, and say what result would change your mind.
+4. Recommend the one you would merge, and say what result would change your mind.
 
 Decide from the experiments before you read the code.
 

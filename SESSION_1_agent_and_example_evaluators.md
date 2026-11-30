@@ -6,7 +6,7 @@ Week 1, Monday. LangChain presents, and RBC follows along.
 
 - Read a trace of the credit memo agent
 - Know the four kinds of evaluator we use, with one worked example of each
-- Leave with the assignment: evaluator ideas for Wednesday
+- Start the exercise for session 2: propose evaluators for the credit memo agent
 
 ## Prepare
 
@@ -20,7 +20,7 @@ Finish [Session 0 · Setup](SESSION_0_setup.md). `scripts/check_setup.py` should
 | 2. The evaluations it has today | LangSmith |
 | 3. Four worked examples | `examples/` in this folder. We run one from `pantheon-platform/`, two from `rbc-agents/`, and create two in LangSmith |
 | 4. What is not evaluated yet | LangSmith |
-| Assignment | LangSmith, and `rbc-agents/data/credit_policy.md` |
+| Exercise for session 2 | LangSmith, and `rbc-agents/data/credit_policy.md` |
 
 ## Agenda
 
@@ -98,9 +98,9 @@ uv run --env-file .env python ../examples/try_locally.py ../examples/tool_result
 
 We look at what today's required checks cover, and at two scores that nothing requires.
 
-## Assignment for Wednesday
+## Exercise for session 2
 
-Bring evaluator ideas for this agent. Some should be ones that code can check, and some should need judgement. For each, write down:
+Propose evaluators for this agent. Some should be ones that code can check, and some should need judgement. For each, write down:
 
 - **Name**: a feedback key, such as `ratios_in_range`
 - **Question**: what it answers, in one sentence
