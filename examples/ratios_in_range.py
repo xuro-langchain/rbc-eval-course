@@ -2,20 +2,22 @@
 
 Does the memo state all three ratios, and is each one a plausible number?
 
-Try it on real Staging runs, in pantheon-platform/. It writes nothing to LangSmith:
+To create it in LangSmith: Online Evaluators in the agent's Staging environment, new code evaluator, and paste the function.
+
+To try it on real Staging runs first, in pantheon-platform/. This writes nothing to LangSmith:
 
     uv run --env-file .env python try_evaluator.py ../examples/ratios_in_range.py \
         --project credit-memo-staging
 """
 
-# A ratio outside these bounds is almost always a mistake in the arithmetic, for example a value in thousands.
-PLAUSIBLE = {"dscr": (0, 20), "leverage": (0, 50), "current_ratio": (0, 20)}
-
 
 def perform_eval(run, example=None):
+    # A ratio outside these bounds is almost always a mistake in the arithmetic, for example a value in thousands.
+    # The bounds are inside the function, because some ways of creating an evaluator send LangSmith only the function.
+    plausible = {"dscr": (0, 20), "leverage": (0, 50), "current_ratio": (0, 20)}
     memo = (run["outputs"] or {}).get("structured_response") or {}
     in_range = all(
         isinstance(memo.get(ratio), (int, float)) and low < memo[ratio] < high
-        for ratio, (low, high) in PLAUSIBLE.items()
+        for ratio, (low, high) in plausible.items()
     )
     return {"ratios_in_range": in_range}

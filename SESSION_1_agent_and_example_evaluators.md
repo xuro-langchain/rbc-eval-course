@@ -50,7 +50,7 @@ To follow along: **Datasets & Experiments**, then `credit-memo-certification`.
 
 ### 3. Four worked examples
 
-LangChain writes and runs one evaluator of each kind. The finished examples are in [`examples/`](examples/), and you can run them yourself afterwards.
+LangChain writes and runs one evaluator of each kind. The finished examples are in [`examples/`](examples/), and each one below has the text to paste and a question to send, so you can run them yourself afterwards.
 
 An online evaluator scores the agent's real traffic and has no reference to compare with. An offline evaluator scores an experiment on a dataset, where each request has a reference memo.
 
@@ -61,7 +61,40 @@ An online evaluator scores the agent's real traffic and has no reference to comp
 | LLM judge | Online | [`concise_rationale.md`](examples/concise_rationale.md) | Is the rationale short enough for a committee? |
 | Trajectory | Online | [`tool_results.py`](examples/tool_results.py) | How many tool results did the agent read? |
 
-**Code, no reference.** The platform repository has the script that tries a code evaluator on real Staging runs. It writes nothing to LangSmith.
+**Send a question to the agent.** The three online examples score the agent's Staging traffic. So, for each one, we create the evaluator, send the agent a question, and read the score on the new trace. There are two ways to send a question:
+
+- In LangSmith, open **Deployments**, select the credit memo agent's Staging deployment, and open **Studio**. Add a human message with the question, and submit it.
+- **In `rbc-agents/`:** `uv run --env-file .env python ../examples/ask_agent.py "<the question>"`
+
+An online evaluator scores the runs that arrive after you create it. The score shows on the trace a few minutes after the run ends.
+
+**Code, no reference: `ratios_in_range`.** This one is online.
+
+1. Open the Credit Memo Agent, switch to **Staging**, and open the **Online Evaluators** tab.
+2. Add a new code evaluator, and name it `ratios_in_range_<your-name>`.
+3. Paste this in place of the starter code, and select **Create**:
+
+   ```python
+   def perform_eval(run, example=None):
+       # A ratio outside these bounds is almost always a mistake in the arithmetic, for example a value in thousands.
+       plausible = {"dscr": (0, 20), "leverage": (0, 50), "current_ratio": (0, 20)}
+       memo = (run["outputs"] or {}).get("structured_response") or {}
+       in_range = all(
+           isinstance(memo.get(ratio), (int, float)) and low < memo[ratio] < high
+           for ratio, (low, high) in plausible.items()
+       )
+       return {"ratios_in_range": in_range}
+   ```
+
+4. Send this question:
+
+   ```
+   Draft the credit memo for borrower B001.
+   ```
+
+**You should see** `ratios_in_range` with a score of 1 on the new Staging trace.
+
+To try the function on the Staging runs that are there already, without creating anything, use the script in the platform repository. It writes nothing to LangSmith.
 
 **In `pantheon-platform/`:**
 
@@ -70,7 +103,7 @@ uv sync
 uv run --env-file .env python try_evaluator.py ../examples/ratios_in_range.py --project credit-memo-staging
 ```
 
-**Code, with a reference.** The example scores an experiment that already exists, so no agent runs. The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
+**Code, with a reference: `fiscal_year_matches`.** This one is offline. It scores an experiment, where each request has a reference memo, so there is no question to send. The example scores an experiment that already exists, and no agent runs. The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
 
 **In `rbc-agents/`:**
 
@@ -78,7 +111,39 @@ uv run --env-file .env python try_evaluator.py ../examples/ratios_in_range.py --
 uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experiment's name>"
 ```
 
-**LLM judge.** LangChain creates the judge in LangSmith, under **Online Evaluators** in the agent's Staging environment. The command below tries the prompt on the latest Staging memos first. It needs a model key in `rbc-agents/.env`, so you can watch this one.
+**You should see** a line such as `fiscal_year_matches: 48 of 48 runs`, and a new score column on the experiment in LangSmith.
+
+**LLM judge: `concise_rationale`.** This one is online. LangChain creates the judge in the session, because it needs the workspace's model key.
+
+1. In the **Online Evaluators** tab of the agent's Staging environment, add an LLM-as-a-judge evaluator. Name it `concise_rationale_<your-name>`.
+2. Paste this prompt:
+
+   ```
+   You review credit memos for a bank's credit committee.
+
+   Read the memo below. Look only at its rationale.
+
+   Pass the memo if the rationale is five sentences or fewer and each sentence adds a fact or a reason.
+   Fail it if the rationale is longer, or if it repeats the ratios without saying what they mean for the decision.
+
+   Give your verdict and one sentence that says why.
+
+   <memo>
+   {{memo}}
+   </memo>
+   ```
+
+3. Map the `{{memo}}` variable to `output.structured_response`.
+4. Set the feedback to one boolean named `concise_rationale`, with reasoning turned on, and select **Create**.
+5. Send this question:
+
+   ```
+   Draft the credit memo for borrower B031, and explain each policy exception in full.
+   ```
+
+**You should see** `concise_rationale` with a score of 0 and one sentence that says why. The agent writes long rationales, so the judge fails most memos.
+
+The command below tries the same prompt on the latest Staging memos, without creating anything. It needs a model key in `rbc-agents/.env`.
 
 **In `rbc-agents/`:**
 
@@ -86,7 +151,31 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 uv run --env-file .env python ../examples/try_locally.py ../examples/concise_rationale.md
 ```
 
-**Trajectory.** LangChain creates it in LangSmith, as a code evaluator on threads. The command below tries the function on the latest Staging threads first.
+**Trajectory: `tool_results`.** This one is online, and it scores a whole thread where the others score one run.
+
+1. In the **Online Evaluators** tab, add a new code evaluator. Name it `tool_results_<your-name>`.
+2. Select **Enable advanced features**. Then switch the **Runs** / **Threads** toggle to **Threads**, and under **Evaluator input** choose **Trajectory**.
+3. Paste this in place of the starter code, and select **Create**:
+
+   ```python
+   def evaluate(ctx):
+       messages = ctx.trajectory["messages"]
+       return {"tool_results": sum(message.get("role") == "tool" for message in messages)}
+   ```
+
+4. Send this question, and then the second one in the same thread:
+
+   ```
+   Draft the credit memo for borrower B005.
+   ```
+
+   ```
+   Double-check the coverage figure before I send this.
+   ```
+
+**You should see** `tool_results` on the thread, with the number of tool results that the agent read. LangSmith scores a thread after it has been quiet for a while, so this score takes longer than the others.
+
+The command below tries the function on the latest Staging threads, without creating anything.
 
 **In `rbc-agents/`:**
 

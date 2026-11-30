@@ -61,7 +61,7 @@ You write, try and propose a code evaluator in the platform repository.
        return {"policy_applied_<your-name>": passed}
    ```
 
-   [`examples/ratios_in_range.py`](examples/ratios_in_range.py) is a working example.
+   [`examples/ratios_in_range.py`](examples/ratios_in_range.py) is a working example. Keep each constant that the function needs inside the function, as the example does: some ways of creating an evaluator send LangSmith only the function.
 
 3. Run it on real Staging runs. The command reads runs and prints your scores, and it writes nothing to LangSmith.
 
