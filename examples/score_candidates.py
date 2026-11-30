@@ -82,6 +82,16 @@ def trajectory_scores(client: Client, experiment, functions: list) -> dict[str, 
     return scores
 
 
+def of_branch(experiment, branch: str) -> bool:
+    """Did the gate run this experiment on the branch? The gate records the branch on each experiment.
+
+    For `main` it is also the newest certified build. When a pull request that changes only the dataset is merged,
+    main's build is the one that the gate certified on that pull request, on the new version of the dataset.
+    """
+    recorded = experiment.metadata or {}
+    return recorded.get("git_ref") == branch or (branch == "main" and recorded.get("certified") == "true")
+
+
 def your_name() -> str:
     """YOUR_NAME as a slug. The .env file is read here too, because a value with a space in it does not load from --env-file."""
     value = os.environ.get("YOUR_NAME", "")
@@ -107,14 +117,13 @@ def main() -> None:
     experiments = sorted(client.list_projects(reference_dataset_name=DATASET), key=lambda e: e.start_time)
     table, columns = {}, []
     for branch in BRANCHES:
-        prefix = f"credit-memo-{branch.replace('/', '-')}-"
-        matching = [e for e in experiments if e.name.startswith(prefix)]
+        matching = [e for e in experiments if of_branch(e, branch)]
         if not matching:
             print(f"{branch}: no experiment yet. LangChain opens the pull requests after session 2.")
             continue
         experiment = matching[-1]
         columns.append(branch)
-        print(f"{branch}: scoring {experiment.name}")
+        print(f"{branch}: scoring {experiment.name}, on dataset version {(experiment.metadata or {}).get('dataset_tag')}")
         scores: dict[str, list[float]] = {}
         for row in evaluate(experiment.name, evaluators=yours) if yours else []:
             for result in row["evaluation_results"]["results"]:
