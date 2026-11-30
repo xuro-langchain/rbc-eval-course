@@ -109,8 +109,10 @@ We review each evaluator's results in an annotation queue.
 
 1. In the agent's Staging environment, filter the runs by your evaluator's score, and select runs that it failed and runs that it passed.
 2. Add them to the annotation queue `credit-memo: alignment review`. LangChain creates the queue before the session, and it is on the Credit Memo Agent's page.
-3. Open **Annotation Queues**, then `credit-memo: alignment review`. For each run, read the memo and record your own verdict.
-4. Where your verdict and the evaluator's differ, decide which is wrong. Change the evaluator and run it again.
+3. Open **Annotation Queues**, then `credit-memo: alignment review`. For each run, read the memo and the evaluator's score. Set `evaluator_is_right` to 1 if the evaluator is right about this run, and to 0 if it is wrong. In the note, name the evaluator and say why.
+4. For each run with a 0, change the evaluator and run it again.
+
+This queue is for your own evaluators. The fair-lending judge has its own queue, which part 4 uses.
 
 ### 4. Align the judge
 
