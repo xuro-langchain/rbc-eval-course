@@ -18,7 +18,7 @@ Finish [Session 0 · Setup](SESSION_0_setup.md). `scripts/check_setup.py` should
 |---|---|
 | 1. The agent | LangSmith. To send your own request, `rbc-agents/` |
 | 2. The evaluations it has today | LangSmith |
-| 3. Four worked examples | `examples/` in this folder. We run one from `pantheon-platform/`, two from `rbc-agents/`, and create two in LangSmith |
+| 3. Four worked examples | LangSmith, for the three online examples. The offline example runs from `rbc-agents/`. The finished files are in `examples/` in this folder |
 | 4. What is not evaluated yet | LangSmith |
 | Exercise for session 2 | LangSmith, and `rbc-agents/data/credit_policy.md` |
 
@@ -61,10 +61,9 @@ An online evaluator scores the agent's real traffic and has no reference to comp
 | LLM judge | Online | [`concise_rationale.md`](examples/concise_rationale.md) | Is the rationale short enough for a committee? |
 | Trajectory | Online | [`tool_results.py`](examples/tool_results.py) | How many tool results did the agent read? |
 
-**Send a question to the agent.** The three online examples score the agent's Staging traffic. So, for each one, we create the evaluator, send the agent a question, and read the score on the new trace. There are two ways to send a question:
+**Send a question to the agent.** The three online examples score the agent's Staging traffic. So, for each one, we create the evaluator, send the agent a question, and read the score on the new trace. The [appendix](#appendix-the-examples-from-a-terminal) has a terminal command for each example.
 
-- In LangSmith, open **Deployments**, select the credit memo agent's Staging deployment, and open **Studio**. Add a human message with the question, and submit it.
-- **In `rbc-agents/`:** `uv run --env-file .env python ../examples/ask_agent.py "<the question>"`
+In LangSmith, open **Deployments**, select the credit memo agent's Staging deployment, and open **Studio**. Add a human message with the question, and submit it.
 
 An online evaluator scores the runs that arrive after you create it. The score shows on the trace a few minutes after the run ends.
 
@@ -93,15 +92,6 @@ An online evaluator scores the runs that arrive after you create it. The score s
    ```
 
 **You should see** `ratios_in_range` with a score of 1 on the new Staging trace.
-
-To try the function on the Staging runs that are there already, without creating anything, use the script in the platform repository. It writes nothing to LangSmith.
-
-**In `pantheon-platform/`:**
-
-```bash
-uv sync
-uv run --env-file .env python try_evaluator.py ../examples/ratios_in_range.py --project credit-memo-staging
-```
 
 **Code, with a reference: `fiscal_year_matches`.** This one is offline. It scores an experiment, where each request has a reference memo, so there is no question to send. The example scores an experiment that already exists, and no agent runs. The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
 
@@ -143,14 +133,6 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 **You should see** `concise_rationale` with a score of 0 and one sentence that says why. The agent writes long rationales, so the judge fails most memos.
 
-The command below tries the same prompt on the latest Staging memos, without creating anything. It needs a model key in `rbc-agents/.env`.
-
-**In `rbc-agents/`:**
-
-```bash
-uv run --env-file .env python ../examples/try_locally.py ../examples/concise_rationale.md
-```
-
 **Trajectory: `tool_results`.** This one is online, and it scores a whole thread where the others score one run.
 
 1. In the **Online Evaluators** tab, add a new code evaluator. Name it `tool_results_<your-name>`.
@@ -175,14 +157,6 @@ uv run --env-file .env python ../examples/try_locally.py ../examples/concise_rat
 
 **You should see** `tool_results` on the thread, with the number of tool results that the agent read. LangSmith scores a thread after it has been quiet for a while, so this score takes longer than the others.
 
-The command below tries the function on the latest Staging threads, without creating anything.
-
-**In `rbc-agents/`:**
-
-```bash
-uv run --env-file .env python ../examples/try_locally.py ../examples/tool_results.py
-```
-
 ### 4. What is not evaluated yet
 
 We look at what today's required checks cover, and at two scores that nothing requires.
@@ -205,3 +179,14 @@ Read the credit policy, [`rbc-agents/data/credit_policy.md`](https://github.com/
 - `pantheon-platform/try_evaluator.py` runs a code evaluator on real Staging runs and writes nothing to LangSmith. `examples/try_locally.py` does the same for a judge prompt and a trajectory evaluator.
 
 Next: [Session 2 · Evaluator workshop](SESSION_2_evaluator_workshop.md)
+
+## Appendix: the examples from a terminal
+
+Each command tries an example on the Staging runs that are there already, and creates nothing in LangSmith.
+
+| Example | Folder | Command |
+|---|---|---|
+| Send a question | `rbc-agents/` | `uv run --env-file .env python ../examples/ask_agent.py "<the question>"` |
+| `ratios_in_range` | `pantheon-platform/`, after `uv sync` | `uv run --env-file .env python try_evaluator.py ../examples/ratios_in_range.py --project credit-memo-staging` |
+| `concise_rationale` | `rbc-agents/`, with a model key in `.env` | `uv run --env-file .env python ../examples/try_locally.py ../examples/concise_rationale.md` |
+| `tool_results` | `rbc-agents/` | `uv run --env-file .env python ../examples/try_locally.py ../examples/tool_results.py` |
