@@ -1,6 +1,6 @@
 # Evals series
 
-Six sessions over two weeks, using two demo agents and one demo registry.
+Six sessions over two weeks. Week 1 covers evaluators and review for a credit memo agent. Week 2 covers Harbor evaluations for a coding agent, and the automations that keep evaluation running in production.
 
 | Folder | Contents |
 |---|---|
@@ -12,7 +12,7 @@ The two code repositories are cloned into this one. Each session has one page, n
 
 ## Before the first session
 
-[Session 0 · Setup](SESSION_0_setup.md). About 20 minutes, once. Includes a script that checks your setup.
+[Session 0 · Setup](SESSION_0_setup.md). About 20 minutes, once. A script confirms that setup is complete.
 
 ## Format
 
@@ -20,33 +20,33 @@ Both weeks follow the same order.
 
 | Day | Format |
 |---|---|
-| Monday | LangChain presents evaluation content and works through examples |
-| Wednesday | RBC brings eval ideas, and we run and tune them in together. Evals are used to decide what improvements to build into the agent |
-| Friday | LangChain presents the reference answers to the Wednesday session, and reviews how to productionize the flow |
+| Monday | LangChain presents evaluation content and works through examples. RBC follows along |
+| Wednesday | RBC tests on their own end, and in the session works with LangChain to build, run and tune evaluators. The evaluations are then used to decide which improvement to build into the agent |
+| Friday | LangChain walks through agent improvements based on evaluation results, and reviews how to productionize the flow |
 
 ## Week 1: Evaluation & Review
 
 ### Session 1 · The agent and example evaluators
 
-The facilitator reads a trace of the credit memo agent, shows the evaluations it has today, and writes one evaluator of each kind.
+LangChain reads a trace of the credit memo agent end to end, shows the evaluations it has today, and writes one evaluator of each kind.
 
 - Page: [Session 1](SESSION_1_agent_and_example_evaluators.md)
 - Background: [what the agent does](https://github.com/xuro-langchain/rbc-agents/blob/main/README.md#1-what-the-agent-does), [how we evaluate it](https://github.com/xuro-langchain/rbc-agents/blob/main/README.md#2-how-we-evaluate-it)
 - Worked examples: [`examples/`](examples/)
-- Assignment for session 2: evaluator ideas
+- Exercise for session 2: propose evaluators for the credit memo agent, based on checks that matter in RBC's own credit work
 
 ### Session 2 · Evaluator workshop
 
-RBC brings evaluator ideas. We work through them live, run them and review results using annotation queues.
+RBC and LangChain build on RBC's proposals. We select the evaluators to build, run them on Staging traffic, and review their results in annotation queues.
 
 - Page: [Session 2](SESSION_2_evaluator_workshop.md)
 - Reference: the [credit policy](https://github.com/xuro-langchain/rbc-agents/blob/main/data/credit_policy.md)
-- Exercise: make a pull request with your evaluator in the [platform repository](https://github.com/xuro-langchain/rbc-pantheon-platform/)
-- Assignment for session 3: Use evaluators to choose one of three candidate improvements for our agent
+- In the session: open a pull request with your evaluator in the [platform repository](https://github.com/xuro-langchain/rbc-pantheon-platform/)
+- Exercise for session 3: score three candidate fixes to the credit memo agent with the session's evaluators, and recommend which to merge
 
 ### Session 3 · Results, enterprise readiness and CI/CD
 
-LangChain reviews how candidate improvements score on evaluators. LangChain then covers how the evaluations run in CI and how access is controlled.
+LangChain compares Wednesday's evaluators with the platform team's reference evaluators, and walks through RBC's recommendation and the candidates' scores. LangChain then covers how the evaluations run in CI/CD, and how access to production data and release approval work.
 
 - Page: [Session 3](SESSION_3_results_readiness_cicd.md)
 
@@ -54,23 +54,23 @@ LangChain reviews how candidate improvements score on evaluators. LangChain then
 
 ### Session 4 · Harbor and example tasks
 
-LangChain introduces Harbor, runs it on a basic task, and then introduces the demo coding agent and its Harbor suite.
+LangChain introduces Harbor with a worked example, and then the coding agent and its Harbor suite.
 
 - Page: [Session 4](SESSION_4_harbor_and_example_tasks.md)
 - Background: the [coding agent's README](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer/README.md)
-- Assignment for session 5: ideas for Harbor tasks
+- Exercise for session 5: propose Harbor tasks for the credit memo agent, for cases that matter in RBC's own work
 
 ### Session 5 · Harbor task workshop
 
-You bring task ideas. We work through some tasks, run them in CI, and tune them.
+RBC and LangChain build on RBC's proposals. We write the tasks, run them in CI, and tune them.
 
 - Page: [Session 5](SESSION_5_harbor_task_workshop.md)
-- Exercise: a pull request with your Harbor tasks
-- Assignment for session 6: choose one of three candidate improvements for the coding agent
+- In the session: open a pull request with your Harbor tasks
+- Exercise for session 6: score three candidate improvements to the coding agent, and recommend which to merge
 
 ### Session 6 · Results, automations and Engine
 
-LangChain shows the reference tasks, and scores candidate improvements. We cover how Harbor tasks run in production, as well as how to automate evaluation improvements.
+LangChain compares Wednesday's tasks with the platform team's reference Harbor tasks, and walks through RBC's recommendation and the candidates' scores. We then cover Harbor in production, the automations that keep evaluation running, and LangSmith Engine's findings.
 
 - Page: [Session 6](SESSION_6_results_automations_engine.md)
 
@@ -91,6 +91,6 @@ Everyone works in the same two code repositories and the same LangSmith workspac
 | CI did not run on your pull request | Your branch is on a fork, or it conflicts with `main`. Push the branch to the repository, and merge `main` into it |
 | The gate's comment says that the evidence is carried forward | Your change can't affect the agent, so the gate did not run it again. This is correct for a change to docs, tests or Harbor tasks |
 | A Harbor trial fails with a quota error | The workspace has a limit on sandboxes. Wait five minutes and run the job again |
-| Production does not change after an approval | The release starts every 10 minutes, and GitHub can start it late. The facilitator can start it by hand |
+| Production does not change after an approval | The release starts every 10 minutes, and GitHub can start it late. LangChain can start it by hand |
 
 Setup problems are in [Session 0](SESSION_0_setup.md#troubleshooting).
