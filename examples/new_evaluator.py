@@ -1,11 +1,13 @@
 """Start an evaluator from a template, with your name in the right places. Session 2 uses it.
 
     uv run --env-file .env python ../examples/new_evaluator.py code <feedback_key>       In pantheon-platform/
+    uv run --env-file .env python ../examples/new_evaluator.py trajectory <feedback_key> In pantheon-platform/
     uv run --env-file .env python ../examples/new_evaluator.py offline <feedback_key>    In rbc-agents/
     uv run --env-file .env python ../examples/new_evaluator.py propose                   In pantheon-platform/
 
-`code` makes your branch and a code evaluator that needs no reference. `offline` makes an evaluator that
-compares a memo with its reference memo. `propose` commits your code evaluators and pushes your branch.
+`code` makes your branch and a code evaluator that needs no reference. `trajectory` makes one that reads what the
+agent did: each tool it called and what came back. `offline` makes an evaluator that compares a memo with its
+reference memo. `propose` commits your evaluators in pantheon-platform/ and pushes your branch.
 Each one prints the command to run next. Your name comes from YOUR_NAME in `.env` (Session 0, step 5).
 """
 import argparse
@@ -30,6 +32,25 @@ def perform_eval(run, example=None):
 
     passed = True   # Your check goes here.
     return {{"{key}_{name}": passed}}
+'''
+
+TRAJECTORY = '''"""{key}_{name}: <say in one sentence what this measures in what the agent did>
+
+To run it on live traffic, paste the function into LangSmith: Online Evaluators, new code evaluator,
+Enable advanced features, Threads, and Trajectory as the evaluator input.
+"""
+
+
+def evaluate(ctx):
+    messages = ctx.trajectory["messages"]
+    # Each tool result is a message with the role "tool", the tool's name, and what the tool returned.
+    # The agent's tools are get_borrower, search_policy and execute, which runs its Python.
+    tools = [message for message in messages if message.get("role") == "tool"]
+    searches = [message for message in tools if message.get("name") == "search_policy"]
+    borrower_file = " ".join(str(message.get("content", "")) for message in tools if message.get("name") == "get_borrower")
+
+    value = len(searches)   # Your measurement goes here. A number or True/False.
+    return {{"{key}_{name}": value}}
 '''
 
 OFFLINE = '''"""{key}_{name}: <say in one sentence what this compares with the reference memo>
@@ -101,17 +122,33 @@ def write(path: pathlib.Path, text: str) -> None:
     print(f"Created {path}")
 
 
-def code(key: str) -> None:
-    in_repository("try_evaluator.py", "pantheon-platform")
-    name, branch = your_name(), f"{your_name()}/evaluator"
+def switch_to(branch: str) -> None:
+    """Go to your branch, and make it if this is the first time."""
     if git("branch", "--show-current") != branch:
         exists = subprocess.run(["git", "rev-parse", "-q", "--verify", branch], capture_output=True).returncode == 0
         git("switch", branch) if exists else git("switch", "-c", branch)
         print(f"You are on the branch {branch}")
+
+
+def code(key: str) -> None:
+    in_repository("try_evaluator.py", "pantheon-platform")
+    name = your_name()
+    switch_to(f"{name}/evaluator")
     path = pathlib.Path("evaluators/proposed") / name / f"{key}.py"
     write(path, CODE.format(key=key, name=name))
     print(f"\n1. Open {path} and write your check.\n2. Try it on Staging runs. This writes nothing to LangSmith:\n\n"
           f"   uv run --env-file .env python try_evaluator.py {path} --project credit-memo-staging\n")
+
+
+def trajectory(key: str) -> None:
+    in_repository("try_evaluator.py", "pantheon-platform")
+    name = your_name()
+    switch_to(f"{name}/evaluator")
+    path = pathlib.Path("evaluators/proposed") / name / f"{key}.py"
+    write(path, TRAJECTORY.format(key=key, name=name))
+    print(f"\n1. Open {path} and write your measurement.\n2. Try it on the latest Staging threads. This writes nothing to LangSmith:\n\n"
+          f"   cd ../rbc-agents && uv run --env-file .env python ../examples/try_locally.py ../pantheon-platform/{path}; cd ../pantheon-platform\n\n"
+          "3. To run it on live traffic, paste the function into LangSmith (Session 2 has the steps).\n")
 
 
 def offline(key: str) -> None:
@@ -143,7 +180,7 @@ def propose() -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("action", choices=["code", "offline", "propose"])
+    parser.add_argument("action", choices=["code", "trajectory", "offline", "propose"])
     parser.add_argument("feedback_key", nargs="?")
     args = parser.parse_args()
     if args.action == "propose":
@@ -151,4 +188,4 @@ if __name__ == "__main__":
     elif not args.feedback_key:
         stop(f"Name the feedback key: new_evaluator.py {args.action} <feedback_key>")
     else:
-        {"code": code, "offline": offline}[args.action](feedback_key(args.feedback_key))
+        {"code": code, "trajectory": trajectory, "offline": offline}[args.action](feedback_key(args.feedback_key))

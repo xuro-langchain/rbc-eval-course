@@ -23,7 +23,8 @@ In LangSmith, name what you create `<feedback key>_<your-name>`, for example `po
 |---|---|
 | 1. Ideas | Discussion |
 | 2. Build and run: code evaluator | `pantheon-platform/`. The platform team owns the evaluators that run on real traffic, so you write and try yours there |
-| 2. Build and run: LLM judge, trajectory evaluator | LangSmith |
+| 2. Build and run: trajectory evaluator | `pantheon-platform/`, then LangSmith |
+| 2. Build and run: LLM judge | LangSmith |
 | 2. Build and run: offline evaluator | `rbc-agents/`. The agent's team owns the offline evaluators, next to the dataset they score |
 | 3. Review | LangSmith |
 | 4. Align the judge | LangSmith |
@@ -69,21 +70,23 @@ Docs: [LLM-as-a-judge evaluators](https://docs.langchain.com/langsmith/online-ev
 
 **Trajectory evaluator**
 
-1. Open a Staging thread and choose something to measure in its trajectory.
-2. In the **Online Evaluators** tab, add a new code evaluator.
-3. Select **Enable advanced features**. Then switch the **Runs** / **Threads** toggle to **Threads**, and under **Evaluator input** choose **Trajectory**.
-4. Write an `evaluate(ctx)` function. The messages are in `ctx.trajectory["messages"]`:
+A trajectory evaluator reads what the agent did: each tool it called, and what came back.
 
-   ```python
-   def evaluate(ctx):
-       messages = ctx.trajectory["messages"]
-       value = ...   # Your measurement goes here.
-       return {"<feedback_key>_<your-name>": value}
+1. Open a Staging thread and choose something to measure in its trajectory. Then choose a feedback key, such as `policy_searches`, and start your evaluator from the template.
+
+   **In `pantheon-platform/`:**
+
+   ```bash
+   uv run --env-file .env python ../examples/new_evaluator.py trajectory <feedback_key>
    ```
 
-5. Select **Create**, and then **Test** when the build is done.
+   **You should see** the file that the script created, and the command for step 3. As it comes, the template counts the agent's policy searches.
 
-[`examples/tool_results.py`](examples/tool_results.py) is a working example. Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-evaluators#evaluate-threads)
+2. Open the file and write your measurement where the comment says.
+3. Run the command that step 1 printed. It runs your function on the latest Staging threads, and it writes nothing to LangSmith.
+4. To run it on live traffic, open the **Online Evaluators** tab and add a new code evaluator. Select **Enable advanced features**. Then switch the **Runs** / **Threads** toggle to **Threads**, and under **Evaluator input** choose **Trajectory**. Paste your function, and select **Create**.
+
+Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-evaluators#evaluate-threads)
 
 **Offline evaluator, with a reference**
 
@@ -146,7 +149,7 @@ The script commits your code evaluators and pushes your branch. Open the link th
 
 Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose a fix to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
 
-The gate ran each fix on the certification dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks.
+The gate ran each fix on the certification dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
 
 1. Open each pull request and read the gate's comment.
 2. Add your scores to the experiments.

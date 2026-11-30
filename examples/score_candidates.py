@@ -7,18 +7,22 @@ An experiment that has already run can take a new score. This script runs your e
 those experiments. Each evaluator becomes a new score column on the experiment in LangSmith, and the script prints
 the same scores as one table. No agent runs.
 
-It uses the code evaluators in pantheon-platform/evaluators/proposed/<your name>/ and the offline evaluators in
-rbc-agents/evals/proposed/<your name>/. Your name comes from YOUR_NAME in `.env`.
+It uses the code and trajectory evaluators in pantheon-platform/evaluators/proposed/<your name>/ and the offline
+evaluators in rbc-agents/evals/proposed/<your name>/. Your name comes from YOUR_NAME in `.env`.
 """
+import collections
 import importlib.util
 import inspect
+import json
 import os
 import pathlib
 import re
 import sys
+from types import SimpleNamespace
 
 from langsmith import Client, evaluate
 
+sys.path.insert(0, str(pathlib.Path.cwd() / "gate"))   # The gate's modules are not a package.
 DATASET = "credit-memo-certification"
 BRANCHES = ["main", "fix/prompt-only", "fix/policy-in-code", "fix/output-guardrail"]
 
@@ -34,7 +38,11 @@ def evaluators(name: str) -> list:
     """Your evaluators, each as a function of a memo and its reference memo that returns its scores."""
     found = []
     for path in sorted(pathlib.Path("evaluators/proposed", name).glob("*.py")):
-        def code_evaluator(outputs: dict, reference_outputs: dict, perform_eval=load(path).perform_eval) -> list:
+        module = load(path)
+        if not hasattr(module, "perform_eval"):
+            continue   # A trajectory evaluator. trajectory_evaluators() has those.
+
+        def code_evaluator(outputs: dict, reference_outputs: dict, perform_eval=module.perform_eval) -> list:
             return [{"key": key, "score": score} for key, score in perform_eval({"inputs": {}, "outputs": outputs}).items()]
         found.append(code_evaluator)
     for path in sorted(pathlib.Path("../rbc-agents/evals/proposed", name).glob("*.py")):
@@ -43,6 +51,35 @@ def evaluators(name: str) -> list:
             if function.__module__ == module.__name__ and list(inspect.signature(function).parameters) == ["outputs", "reference_outputs"]:
                 found.append(function)
     return found
+
+
+def trajectory_evaluators(name: str) -> list:
+    """Your trajectory evaluators: each file in evaluators/proposed/<your name>/ that has an `evaluate(ctx)` function."""
+    modules = [load(path) for path in sorted(pathlib.Path("evaluators/proposed", name).glob("*.py"))]
+    return [module.evaluate for module in modules if hasattr(module, "evaluate")]
+
+
+def trajectory_scores(client: Client, experiment, functions: list) -> dict[str, list[float]]:
+    """Run each trajectory evaluator on each memo's tool results, and add the scores to the experiment.
+
+    An experiment's run gives only the memo, so the tool results come from the tool runs of the same trace.
+    """
+    from experiments import query_runs   # The platform repository's module. main() checked that we are there.
+
+    results = collections.defaultdict(list)
+    for tool in query_runs(client, experiment.id, ["TRACE_ID", "NAME", "OUTPUTS", "START_TIME"], run_type="tool"):
+        results[tool.trace_id].append((tool.start_time, {"role": "tool", "name": tool.name,
+                                                         "content": json.dumps(tool.outputs or {}, ensure_ascii=False)}))
+    scores: dict[str, list[float]] = {}
+    for trace_id, tools in results.items():
+        ctx = SimpleNamespace(trajectory={"messages": [message for _, message in sorted(tools, key=lambda pair: pair[0])]})
+        for function in functions:
+            returned = function(ctx)
+            pairs = returned.items() if isinstance(returned, dict) else [(each["key"], each["score"]) for each in returned]
+            for key, score in pairs:
+                scores.setdefault(key, []).append(float(score))
+                client.create_feedback(trace_id, key=key, score=float(score), trace_id=trace_id)   # The root run has the trace's ID.
+    return scores
 
 
 def your_name() -> str:
@@ -62,8 +99,8 @@ def main() -> None:
     if not pathlib.Path("try_evaluator.py").exists():
         sys.exit("Run this in pantheon-platform/.")
     name = your_name()
-    yours = evaluators(name)
-    if not yours:
+    yours, on_trajectories = evaluators(name), trajectory_evaluators(name)
+    if not yours and not on_trajectories:
         sys.exit(f"You have no evaluator yet in evaluators/proposed/{name}/ or in ../rbc-agents/evals/proposed/{name}/. "
                  "Start one with ../examples/new_evaluator.py.")
     client = Client()
@@ -75,14 +112,16 @@ def main() -> None:
         if not matching:
             print(f"{branch}: no experiment yet. LangChain opens the pull requests after session 2.")
             continue
-        experiment = matching[-1].name
+        experiment = matching[-1]
         columns.append(branch)
-        print(f"{branch}: scoring {experiment}")
+        print(f"{branch}: scoring {experiment.name}")
         scores: dict[str, list[float]] = {}
-        for row in evaluate(experiment, evaluators=yours):
+        for row in evaluate(experiment.name, evaluators=yours) if yours else []:
             for result in row["evaluation_results"]["results"]:
                 if result.score is not None:
                     scores.setdefault(result.key, []).append(float(result.score))
+        if on_trajectories:
+            scores.update(trajectory_scores(client, experiment, on_trajectories))
         for key, values in scores.items():
             table.setdefault(key, {})[branch] = f"{sum(values) / len(values):.2f} of {len(values)}"
 
