@@ -1,6 +1,7 @@
 """Add your evaluators' scores to the candidates' experiments: the exercise for session 3.
 
     uv run --env-file .env python ../examples/score_candidates.py       In pantheon-platform/
+    uv run --env-file .env python ../examples/score_candidates.py priya   The same, for the evaluators in proposed/priya/
 
 The gate ran `main` and each candidate pull request on the certification dataset, which made one experiment for each.
 An experiment that has already run can take a new score. This script runs your evaluators on the memos of each of
@@ -125,7 +126,7 @@ def your_name() -> str:
 def main() -> None:
     if not pathlib.Path("try_evaluator.py").exists():
         sys.exit("Run this in pantheon-platform/.")
-    name = your_name()
+    name = sys.argv[1] if len(sys.argv) > 1 else your_name()   # A name as the argument scores that person's evaluators.
     yours, on_trajectories = evaluators(name), trajectory_evaluators(name)
     if not yours and not on_trajectories:
         sys.exit(f"You have no evaluator yet in evaluators/proposed/{name}/ or in ../rbc-agents/evals/proposed/{name}/. "
