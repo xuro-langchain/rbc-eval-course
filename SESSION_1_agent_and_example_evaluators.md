@@ -169,7 +169,12 @@ The example is `tool_results`. It is online, and it scores a whole thread where 
 
 ### 4. What is not evaluated yet
 
-Last, we look at what today's required checks cover, and at what they leave out. We also look at two scores that the agent has and that no check requires.
+LangChain opens one memo from the current version that reads well and has a wrong number in it. The required checks passed it. We use it to find two gaps:
+
+- The check that noticed the wrong number compares the memo with a reference memo. Production has no reference memos, so nothing checks the numbers on real traffic.
+- No check reads the rationale, which is where the memo went wrong.
+
+The exercise for session 2 starts from these two gaps.
 
 ## Exercise for session 2
 
