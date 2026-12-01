@@ -37,7 +37,7 @@ We walk through how to compare the candidates' results with our evaluators, and 
 
 ### 4. CI/CD
 
-So far, we ran the evaluators by hand. Here, we look at how the same evaluations run on each change and decide what can merge.
+So far, we ran the evaluators by hand. Here, we look at how to make these evaluations run continuously, through CI/CD.
 
 - The platform team adds the reference evaluators to its policy. We read the change in [`pantheon-platform/policy/policy.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/policy/policy.yaml) and [`pantheon-platform/agents/credit-memo.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/agents/credit-memo.yaml).
 - The agent's repository does not contain the gate. Its CI calls the platform's gate from one line in [`rbc-agents/.github/workflows/certify.yml`](https://github.com/xuro-langchain/rbc-agents/blob/main/.github/workflows/certify.yml), so the gate runs on every pull request, under the platform's current policy. We read its comment on each of the three pull requests.
