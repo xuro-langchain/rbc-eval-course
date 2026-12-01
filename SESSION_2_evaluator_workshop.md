@@ -31,7 +31,9 @@ From these, we choose the ones to build.
 
 ### 2. Build and run
 
-We build each evaluator against real traffic, because an evaluator that looks right on paper can still fail good memos. So, each kind below ends with a run on Staging, and we open one of the runs that failed.
+We choose the simplest kind of evaluator that can express the rule. Code costs nothing to run and gives the same answer each time, but it can only check what we can write as a rule. A judge can read a rationale, but each run costs a model call, and the judge makes mistakes of its own. A trajectory evaluator sees what the agent did, which the memo does not show.
+
+When we first run an evaluator on Staging, we look at how many runs it fails. If it fails none, either the agent has no problem there or the check is too loose, and reading a few passed runs tells us which. If it fails most of them, the rule is probably stricter than what the bank accepts.
 
 We work in the agent's **Staging** environment for all of this part.
 
