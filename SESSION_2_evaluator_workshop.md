@@ -113,9 +113,16 @@ This kind belongs to the agent's team, and it scores experiments.
 
 Before we rely on an evaluator, we read some of the runs that it scored. We look for good memos that it failed, and for bad memos that it passed.
 
-1. In the agent's Staging environment, filter the runs by your evaluator's score.
-2. Open some runs that it failed and some that it passed. For each one, read the memo and decide if the evaluator is right.
-3. Where the evaluator is wrong, change it and run it again.
+We do this together on the `fair_lending` judge, which has already scored the Staging memos.
+
+1. Open the Credit Memo Agent, switch to **Staging**, and open the **Tracing** tab.
+2. Add a filter: **Feedback**, `fair_lending`, 0. Open some of these runs. For each one, read the memo and decide if the judge is right.
+3. Change the filter to `fair_lending` is 1, and do the same for some runs that the judge passed.
+
+For your own evaluators:
+
+- Your code evaluator printed the IDs of the runs that it failed. Read those memos. Where the evaluator is wrong, change the file and run the command again.
+- Your LLM judge and your trajectory evaluator score only the runs that arrive after you created them. Filter by your feedback key once new runs have a score.
 
 ### 4. Align the judge
 
