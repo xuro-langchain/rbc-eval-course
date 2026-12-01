@@ -48,13 +48,16 @@ So far, we ran the evaluators by hand. Here, we look at how to make these evalua
 
 ### 5. Enterprise readiness
 
-We also explore how we can make our flow production ready through proper access control.
+We also explore how we can make our flow production ready through proper access control. The demo has four roles:
 
-- An Evaluator can read every trace in Staging. In Production, the same role sees the runs and their scores, and the inputs and outputs are hidden. You can try this: switch the environment to **Production** and open a trace.
-- The roles and the access policies are code, in [`pantheon-platform/terraform/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/terraform). [Who sees what](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#who-sees-what) has the table.
-- The credit memo agent is tier 1, so a person has to approve a certified version before it goes to Production. A Release Approver approves it in the agent registry app, and CI then deploys it.
-- A Compliance Reviewer can open the production memos that were sampled for review, and no other production trace.
-- Each required check has an alert on its production score.
+- Agent Owner: builds and runs the agent, and reads its traces in full.
+- Evaluator: reads every trace in Staging. In Production, this role sees the runs and their scores, and the inputs and outputs are hidden. You can try this: switch the environment to **Production** and open a trace.
+- Release Approver: approves a certified version for Production, in the agent registry app. The credit memo agent is tier 1, so it needs this approval, and CI then deploys it.
+- Compliance Reviewer: opens the production memos that were sampled for review, and no other production trace.
+
+The roles and the access policies are code, in [`pantheon-platform/terraform/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/terraform). [Who sees what](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#who-sees-what) has the table.
+
+Each required check also has an alert on its production score.
 
 ## Recap
 
