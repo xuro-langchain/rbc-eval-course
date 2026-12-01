@@ -161,7 +161,7 @@ Three pull requests in the [agent repository](https://github.com/xuro-langchain/
 
 LangChain also adds some harder requests from production to the certification dataset. On these, the three fixes score differently, so your evaluators have something to tell apart.
 
-The gate ran `main` and each fix on that dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
+Each pull request is tested by the gate, which is the CI job that runs the required checks on a change to the agent. The gate ran `main` and each fix on that dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
 
 1. Open each pull request and read the gate's comment.
 2. Add your scores to the experiments.
