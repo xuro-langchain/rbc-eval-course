@@ -4,7 +4,7 @@ Week 2, Friday. LangChain presents the reference tasks and the candidates' score
 
 Today the platform team makes the Harbor suite a required check. Then we go through each part of the flow that runs with no person involved.
 
-LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session.
+LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
 
 The new policy and each automation are in `pantheon-platform/`. The platform team decides which evaluations an agent has to pass, so it also owns the rules that run them.
 

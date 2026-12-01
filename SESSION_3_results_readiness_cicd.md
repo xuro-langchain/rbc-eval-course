@@ -4,7 +4,7 @@ Week 1, Friday. LangChain presents the reference evaluators and the candidates' 
 
 Today the platform team takes the checks from the previous sessions and makes them a requirement. This is how a compliance flow can look in production. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
 
-LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session.
+LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
 
 Much of the session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators and the policy are defined there, and the agent's repository only calls them.
 
