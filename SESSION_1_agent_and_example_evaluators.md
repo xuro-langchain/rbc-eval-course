@@ -114,7 +114,7 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 The example is `concise_rationale`, and it is online. We use an LLM judge when the check needs judgement that code can't express, such as whether a rationale is short enough. A judge can be wrong, so in session 2 we check one against a person's verdicts. LangChain creates the judge in the session.
 
 1. In the **Online Evaluators** tab of the agent's Staging environment, select **+ Evaluator**, and then **LLM-as-a-Judge Evaluator**. Name it `concise_rationale_<your-name>`.
-2. Paste this prompt:
+2. In **Prompt Editor**, select **Mustache**. Then paste this prompt in place of the starter text:
 
    ```
    You review credit memos for a bank's credit committee.
@@ -131,9 +131,10 @@ The example is `concise_rationale`, and it is online. We use an LLM judge when t
    </memo>
    ```
 
-3. Map the `{{memo}}` variable to `output.structured_response`.
-4. Set the feedback to one boolean named `concise_rationale`, with reasoning turned on, and select **Create**.
-5. Send this question:
+3. Under **Variable Mappings**, select **Select path** next to `{{memo}}`, and choose `output.structured_response`.
+4. Choose the model. Select the model name above the prompt, then **Select a preset**, then **Pantheon judge**, and **Apply**. This preset uses the workspace's model key.
+5. Under **Feedback Configuration**, change the name `conciseness` to `concise_rationale`. Leave **Include reasoning** on and the response format as **Boolean**. Then select **Create**.
+6. Send this question:
 
    ```
    Draft the credit memo for borrower B031, and explain each policy exception in full.
