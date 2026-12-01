@@ -48,7 +48,7 @@ So far, we ran the evaluators by hand. Here, we look at how to make these evalua
 
 ### 5. Enterprise readiness
 
-The scores now decide what reaches production. So, the last part is about who can see and do what.
+We also explore how we can make our flow production ready through proper access control.
 
 - An Evaluator can read every trace in Staging. In Production, the same role sees the runs and their scores, and the inputs and outputs are hidden. You can try this: switch the environment to **Production** and open a trace.
 - The roles and the access policies are code, in [`pantheon-platform/terraform/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/terraform). [Who sees what](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#who-sees-what) has the table.
