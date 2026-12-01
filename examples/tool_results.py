@@ -2,8 +2,7 @@
 
 How many tool results did the agent read before it wrote the memo?
 
-Paste the function into LangSmith: Online Evaluators, new code evaluator, Enable advanced features,
-Threads, and Trajectory as the evaluator input.
+Paste the function into LangSmith: Online Evaluators, new code evaluator, Threads, and Trajectory as the evaluator input.
 """
 
 

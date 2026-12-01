@@ -70,7 +70,7 @@ An online evaluator scores the runs that arrive after you create it. The score s
 The example is `ratios_in_range`, and it is online. We use a code evaluator when the rule can be written exactly. It costs almost nothing, it gives the same answer each time, and it needs no reference, so it can run on production traffic.
 
 1. Open the Credit Memo Agent, switch to **Staging**, and open the **Online Evaluators** tab.
-2. Add a new code evaluator, and name it `ratios_in_range_<your-name>`.
+2. Select **+ Evaluator**, and then **Code Evaluator**. Name it `ratios_in_range_<your-name>`.
 3. Paste this in place of the starter code, and select **Create**:
 
    ```python
@@ -113,7 +113,7 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 The example is `concise_rationale`, and it is online. We use an LLM judge when the check needs judgement that code can't express, such as whether a rationale is short enough. A judge can be wrong, so in session 2 we check one against a person's verdicts. LangChain creates the judge in the session.
 
-1. In the **Online Evaluators** tab of the agent's Staging environment, add an LLM-as-a-judge evaluator. Name it `concise_rationale_<your-name>`.
+1. In the **Online Evaluators** tab of the agent's Staging environment, select **+ Evaluator**, and then **LLM-as-a-Judge Evaluator**. Name it `concise_rationale_<your-name>`.
 2. Paste this prompt:
 
    ```
@@ -145,8 +145,8 @@ The example is `concise_rationale`, and it is online. We use an LLM judge when t
 
 The example is `tool_results`. It is online, and it scores a whole thread where the others score one run. We use a trajectory evaluator when the question is about what the agent did, and the memo alone can't answer it.
 
-1. In the **Online Evaluators** tab, add a new code evaluator. Name it `tool_results_<your-name>`.
-2. Select **Enable advanced features**. Then switch the **Runs** / **Threads** toggle to **Threads**, and under **Evaluator input** choose **Trajectory**.
+1. In the **Online Evaluators** tab, select **+ Evaluator**, and then **Code Evaluator**. Name it `tool_results_<your-name>`.
+2. Under **Trigger On**, select **Threads**. Then, under **Evaluator input**, select **Trajectory**.
 3. Paste this in place of the starter code, and select **Create**:
 
    ```python

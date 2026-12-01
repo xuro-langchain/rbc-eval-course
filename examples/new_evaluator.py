@@ -37,7 +37,7 @@ def perform_eval(run, example=None):
 TRAJECTORY = '''"""{key}_{name}: <say in one sentence what this measures in what the agent did>
 
 To run it on live traffic, paste the function into LangSmith: Online Evaluators, new code evaluator,
-Enable advanced features, Threads, and Trajectory as the evaluator input.
+Threads, and Trajectory as the evaluator input.
 """
 
 
