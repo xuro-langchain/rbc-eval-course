@@ -1,35 +1,41 @@
 # Session 3 · Results, enterprise readiness and CI/CD
 
-Week 1, Friday. LangChain presents the reference evaluators and the candidates' scores, and then how to productionize the flow.
+Week 1, Friday. RBC shows what it built in this week's exercise. LangChain then presents the reference evaluators and the candidates' scores, and how to productionize the flow.
 
 Today our fictional platform team takes the checks from the previous sessions and makes them a requirement. This is how a compliance flow can look in production. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
 
-LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
+After RBC's demo, LangChain presents and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
 
 Much of the session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators and the policy are defined there, and the agent's repository only calls them.
 
 ## Goals
 
+- Show the evaluators you built, and the fix you would merge
 - Compare your evaluators with the reference evaluators, and read their scores
 - See how the three candidate improvements score, and which one merges
 - See how the evaluations run in CI and decide what merges
 - Know who can see what in production, and how a release is approved
+- See how an LLM judge from a file becomes a required check
 
 ## Prepare
 
-Your recommendation from the exercise for session 3: which of the three pull requests you would merge, and the scores behind it.
+Your work from the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md): the evaluators you built, and which of the three pull requests you would merge, with the scores behind it. [What to show on Friday](EXERCISE_WEEK_1_evaluators.md#what-to-show-on-friday) lists what a demo covers.
 
 ## Agenda
 
+### RBC's demo
+
+RBC shows its work from the exercise: an evaluator it built and what it scored, what changed after review or alignment, and the fix it would merge. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
+
 ### 1. The reference evaluators
 
-For our demo, we prebuilt some evaluators that our fictional platform team uses for agent certification. We call them the reference evaluators. LangChain shows them, and we compare them with the evaluators that we built in session 2.
+For our demo, we prebuilt some evaluators that our fictional platform team uses for agent certification. We call them the reference evaluators. LangChain shows them, and we compare them with the evaluators that RBC built in the exercise.
 
 ### 2. Reading the scores
 
 We walk through what our fictional platform team might do when it inspects an agent's results. We look at how the current version of the agent scores on the reference evaluators, and for each score we open a memo that failed.
 
-The experiment includes the harder requests that LangChain added to the dataset after session 2.
+The experiment includes the harder requests that LangChain added to the dataset after session 1.
 
 ### 3. The candidate improvements
 
@@ -40,6 +46,7 @@ We walk through how to compare the candidates' results with our evaluators, and 
 So far, we ran the evaluators by hand. Here, we look at how to make these evaluations run continuously, through CI/CD.
 
 - The platform team adds the reference evaluators to its policy, which is the list of checks that each agent has to pass. This involves pushing changes to [`pantheon-platform/policy/policy.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/policy/policy.yaml) and [`pantheon-platform/agents/credit-memo.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/agents/credit-memo.yaml).
+- The evaluators are code too. Terraform attaches each one in [`pantheon-platform/evaluators/standard/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/evaluators/standard) to every agent's Staging and Production environments when the agent is registered. An agent adds a check of its own kind from `evaluators/library/` by listing it in its registration file.
 - The platform team also owns the gate. The gate is the CI job that runs those checks on a change to an agent, and says if the change is certified.
 - The agent's repository runs the gate from one line in [`rbc-agents/.github/workflows/certify.yml`](https://github.com/xuro-langchain/rbc-agents/blob/main/.github/workflows/certify.yml). So, every pull request to the agent is tested with the platform team's current checks.
 - The gate posts its result as a comment on the pull request. We read its comment on each of the three pull requests.
@@ -58,6 +65,27 @@ We also explore how we can make our flow production ready through proper access 
 The roles and the access policies are code, in [`pantheon-platform/terraform/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/terraform). [Who sees what](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#who-sees-what) has the table.
 
 Each required check also has an alert on its production score.
+
+The agent registry app reads its scores from LangSmith. It shows each required check, and under **Production-only checks** it shows any other score that the agent has in Production. So, an evaluator that a team adds in LangSmith appears there with no change to the app.
+
+### 6. Other kinds of evaluator as required checks
+
+The required checks so far are code evaluators, and one judge that a team made and aligned in LangSmith. The platform repository keeps three more kinds as files, and applies them in the same way:
+
+- LLM judges, in [`judges/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/judges)
+- Trajectory evaluators, in [`trajectory/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/trajectory)
+- Decision model evaluators, in [`decision-models/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/decision-models)
+
+Each folder has `standard/` for every agent and `library/` for the agents that list a check in their registration. A judge can also be forked for one agent.
+
+LangChain shows one example, and does not merge it. The library has a judge named `plain_language`, which checks that a credit committee member can follow a memo's rationale. To make it a required check for the credit memo agent, the platform team makes two changes in a pull request:
+
+1. In `judges/library/plain_language.json`, add `dataset` to `targets`, so the judge scores each experiment.
+2. In `agents/credit-memo.yaml`, add `plain_language` to `soft_fail`.
+
+After `terraform apply`, the gate's table for the credit memo agent has one more row. In our test on `main`, the row read `plain_language`, mean 0.973, against a floor of 0.95.
+
+[`judges/README.md`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/judges/README.md) describes each kind and its file format.
 
 ## Recap
 

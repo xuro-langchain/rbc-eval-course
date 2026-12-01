@@ -141,7 +141,7 @@ def main() -> None:
     for branch in BRANCHES:
         matching = [e for e in experiments if of_branch(e, branch)]
         if not matching:
-            print(f"{branch}: no experiment yet. LangChain opens the pull requests after session 2.")
+            print(f"{branch}: no experiment yet. LangChain opens the pull requests after session 1.")
             continue
         experiment = matching[-1]
         columns.append(branch)

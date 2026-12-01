@@ -1,10 +1,12 @@
-# Session 2 · Evaluator workshop
+# Week 1 exercise · Build evaluators and choose a fix
 
-Week 1, Wednesday. RBC brings evaluator ideas. We build them together, run them on Staging traffic, review what they score, and align one LLM judge.
+LangChain gives this exercise on Monday, in session 1. RBC works on it during the week and shows the result on Friday, in session 3.
 
-Today RBC plays the team that knows the credit rules. We take an idea for a check, build it as an evaluator, check its verdicts, and propose it to our fictional platform team, which reviews it before it applies to the agent.
+In this exercise RBC plays the team that knows the credit rules. You take an idea for a check, build it as an evaluator, check its verdicts, and propose it to our fictional platform team, which reviews it before it applies to the agent. Then you use your evaluators to choose between three fixes to the agent.
 
-Most of this session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
+You don't have to finish every part. Bring what you have on Friday, and send LangChain your questions during the week.
+
+Most of this exercise is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
 
 ## Goals
 
@@ -12,33 +14,40 @@ Most of this session is in `pantheon-platform/`. The platform team decides which
 - Review its results, and fix it where it is wrong
 - Align an LLM judge with a person's verdicts
 - Propose an evaluator to the platform team
+- Score three candidate fixes with your evaluators, and recommend one
 
 ## Prepare
 
-- Your proposed evaluators, from the exercise for session 2
 - `git pull` in this folder, in `rbc-agents/` and in `pantheon-platform/`
-- `YOUR_NAME` in both `.env` files, from Session 0, step 5. The scripts in this session put your name on what they create
+- `YOUR_NAME` in both `.env` files, from Session 0, step 5. The scripts in this exercise put your name on what they create
 
 In LangSmith, name what you create `<feedback key>_<your-name>`, for example `policy_applied_priya`.
 
-## Agenda
+## Steps
 
 ### 1. Ideas
 
-We go through the evaluators that RBC proposed in the exercise for session 2. For each one, we look at which rule in the credit policy it checks, and then we choose the ones to build.
+Propose evaluators for the credit memo agent. Some should be ones that code can check, and some should need judgement. The most useful ones reflect checks that RBC applies to its own credit work. For each, write down:
+
+- **Name**: a feedback key, such as `ratios_in_range`
+- **Question**: what it answers, in one sentence
+- **Reads**: the memo, the reference memo, or the trajectory
+- **Pass rule**: when a run passes
+
+Read the credit policy, [`rbc-agents/data/credit_policy.md`](https://github.com/xuro-langchain/rbc-agents/blob/main/data/credit_policy.md), and ten Staging memos before you choose. For each idea, note which rule in the credit policy it checks, and then choose the ones to build.
 
 ### 2. Build and run
 
-We pick the simplest kind that can express the rule:
+Pick the simplest kind that can express the rule:
 
 - Code: a rule that we can write exactly. It costs nothing to run.
 - LLM judge: a rule that takes reading. Each run costs a model call.
 - Trajectory: a question about what the agent did.
 - Offline: a comparison with a reference memo.
 
-After the first run on Staging, we look at how many runs fail. If none fail, the check may be too loose. If most fail, it may be too strict.
+After the first run on Staging, look at how many runs fail. If none fail, the check may be too loose. If most fail, it may be too strict.
 
-We work in the agent's **Staging** environment for all of this part.
+Work in the agent's **Staging** environment for all of this part.
 
 **Code evaluator, no reference**
 
@@ -110,9 +119,9 @@ This kind belongs to the agent's team, and it scores experiments.
 
 ### 3. Review
 
-Before we rely on an evaluator, we read some of the runs that it scored. We look for good memos that it failed, and for bad memos that it passed.
+Before you rely on an evaluator, read some of the runs that it scored. Look for good memos that it failed, and for bad memos that it passed.
 
-We do this together on the `fair_lending` judge, which has already scored the Staging memos.
+Start with the `fair_lending` judge. LangChain made it for this exercise, and it has already scored the Staging memos.
 
 1. Open the Credit Memo Agent, switch to **Staging**, and open the **Tracing** tab.
 2. Add a filter: **Feedback**, `fair_lending`, 0. Open some of these runs. For each one, read the memo and decide if the judge is right.
@@ -125,9 +134,9 @@ For your own evaluators:
 
 ### 4. Align the judge
 
-LangSmith can compare an LLM judge with a person's verdicts and show where the two differ. We do this together on the `fair_lending` judge. LangChain made it before the session, and it has already scored the Staging memos. You can align a judge that you made in part 2 in the same way, once it has scored enough memos.
+LangSmith can compare an LLM judge with a person's verdicts and show where the two differ. Do this on the `fair_lending` judge first. You can align a judge that you made in part 2 in the same way, once it has scored enough memos.
 
-The judge has its own annotation queue for this. LangSmith made it when alignment was turned on, and its name starts with `Evaluator: credit-memo-staging:fair_lending`. We add runs to it from the judge's page, as in the steps below. **Add to Annotation Queue** on the Tracing screen does not offer **Annotate for alignment**.
+The judge has its own annotation queue for this. LangSmith made it when alignment was turned on, and its name starts with `Evaluator: credit-memo-staging:fair_lending`. Add runs to it from the judge's page, as in the steps below. **Add to Annotation Queue** on the Tracing screen does not offer **Annotate for alignment**.
 
 1. Open **Evaluators**, and then the judge `fair_lending`.
 2. Under **Alignment Queue**, choose **Add To Queue**. The Staging runs open with the judge's filter applied, and a banner says **Start aligning**.
@@ -139,7 +148,7 @@ The judge has its own annotation queue for this. LangSmith made it when alignmen
 
 **Keep the queue filled**
 
-The steps above fill the queue once. The alignment queue is an annotation queue like any other, so we can add an automation that keeps it filled.
+The steps above fill the queue once. The alignment queue is an annotation queue like any other, so you can add an automation that keeps it filled.
 
 1. In the agent's Staging environment, open **Automations**, then **New**.
 2. Filter to the runs that the judge failed.
@@ -151,7 +160,7 @@ Docs: [align an evaluator with human feedback](https://docs.langchain.com/langsm
 
 ### 5. Propose your evaluator
 
-The platform team reviews an evaluator before it can become a required check. So, we propose ours as a pull request to the platform repository.
+The platform team reviews an evaluator before it can become a required check. So, propose yours as a pull request to the platform repository.
 
 **In `pantheon-platform/`:**
 
@@ -161,9 +170,11 @@ uv run --env-file .env python ../examples/new_evaluator.py propose
 
 The script commits your code evaluators and pushes your branch. Open the link that it prints, and create the pull request.
 
-## Exercise for session 3
+The platform team can accept an evaluator in two ways. In `evaluators/standard/`, it scores every registered agent. In `evaluators/library/`, it scores the agents that list it in their registration file, so a check that fits only credit memos stays with the credit memo agent.
 
-Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose a fix to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
+### 6. Score the candidate fixes
+
+Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose a fix to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after Monday's session.
 
 LangChain also adds some harder requests from production to the certification dataset. On these, the three fixes score differently, so your evaluators have something to tell apart.
 
@@ -178,11 +189,20 @@ Each pull request is tested by the gate, which is the CI job that runs the requi
    uv run --env-file .env python ../examples/score_candidates.py
    ```
 
-   **You should see** one table, with a row for each of your evaluators and a column for `main` and for each fix. Each experiment in LangSmith now has your scores too, as new columns: open **Datasets & Experiments**, then `credit-memo-certification`. The experiments also have a `fair_lending` column, from the judge that we aligned in part 4.
+   **You should see** one table, with a row for each of your evaluators and a column for `main` and for each fix. Each experiment in LangSmith now has your scores too, as new columns: open **Datasets & Experiments**, then `credit-memo-certification`. The experiments also have a `fair_lending` column, from the judge as it was on Monday, before you aligned it.
 
-3. Recommend the fix you would merge, and bring the table.
+3. Recommend the fix you would merge, and keep the table.
 
 Try to decide from the scores first, and read the code of the three fixes afterwards.
+
+## What to show on Friday
+
+Session 3 starts with RBC's demo of this exercise. A good demo covers:
+
+- One evaluator that you built: the rule it checks, a run that it failed, and whether the memo was wrong
+- What changed after you reviewed its verdicts or aligned a judge
+- Your table of scores for `main` and the three fixes, and the fix you would merge
+- What was hard or unclear, in LangSmith or in the repositories
 
 ## Recap
 
@@ -192,4 +212,4 @@ Try to decide from the scores first, and read the code of the three fixes afterw
 - An automation keeps the alignment queue filled, so the judge is checked against new runs.
 - An evaluator reaches production through a reviewed pull request to the platform repository.
 
-Next: [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md)
+Friday: [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md)

@@ -1,4 +1,4 @@
-"""Start an evaluator from a template, with your name in the right places. Session 2 uses it.
+"""Start an evaluator from a template, with your name in the right places. The week 1 exercise uses it.
 
     uv run --env-file .env python ../examples/new_evaluator.py code <feedback_key>       In pantheon-platform/
     uv run --env-file .env python ../examples/new_evaluator.py trajectory <feedback_key> In pantheon-platform/
@@ -148,7 +148,7 @@ def trajectory(key: str) -> None:
     write(path, TRAJECTORY.format(key=key, name=name))
     print(f"\n1. Open {path} and write your measurement.\n2. Try it on the latest Staging threads. This writes nothing to LangSmith:\n\n"
           f"   cd ../rbc-agents && uv run --env-file .env python ../examples/try_locally.py ../pantheon-platform/{path}; cd ../pantheon-platform\n\n"
-          "3. To run it on live traffic, paste the function into LangSmith (Session 2 has the steps).\n")
+          "3. To run it on live traffic, paste the function into LangSmith (the week 1 exercise has the steps).\n")
 
 
 def offline(key: str) -> None:

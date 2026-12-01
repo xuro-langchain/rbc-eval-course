@@ -1,15 +1,16 @@
 # Session 6 · Results, automations and Engine
 
-Week 2, Friday. LangChain presents the reference tasks and the candidates' scores, and then how Harbor tasks run in production and how to automate evaluation improvements.
+Week 2, Friday. RBC shows what it built in this week's exercise. LangChain then presents the reference tasks and the candidates' scores, how Harbor tasks run in production, and how to automate evaluation improvements.
 
 Today our fictional platform team makes the Harbor suite a required check. Then we go through each part of the flow that runs with no person involved.
 
-LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
+After RBC's demo, LangChain presents and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
 
 The new policy and each automation are in `pantheon-platform/`. The platform team decides which evaluations an agent has to pass, so it also owns the rules that run them.
 
 ## Goals
 
+- Show the Harbor tasks you wrote, and the improvement you would merge
 - Compare your Harbor tasks with the reference tasks, and read their results
 - See how the candidate improvements for the coding agent score on tasks they were not tuned against
 - See how a Harbor suite becomes a required check
@@ -17,30 +18,33 @@ The new policy and each automation are in `pantheon-platform/`. The platform tea
 
 ## Prepare
 
-- Your tasks from Wednesday, and what they showed
-- Your recommendation from the exercise for session 6: which coding-agent pull request you would merge
+Your work from the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md): your tasks and what they showed, and which coding-agent pull request you would merge. [What to show on Friday](EXERCISE_WEEK_2_harbor_tasks.md#what-to-show-on-friday) lists what a demo covers.
 
 ## Agenda
 
+### RBC's demo
+
+RBC shows its work from the exercise: a task it wrote and what the agent did on it, a failure it traced, and the coding-agent pull request it would merge. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
+
 ### 1. The reference tasks
 
-For our demo, we prebuilt some Harbor tasks that our fictional platform team uses for agent certification. We call them the reference tasks. LangChain shows them, and we compare them with the tasks that we wrote in session 5.
+For our demo, we prebuilt some Harbor tasks that our fictional platform team uses for agent certification. We call them the reference tasks. LangChain shows them, and we compare them with the tasks that RBC wrote in the exercise.
 
 ### 2. The candidate improvements
 
 This part is about the coding agent. A version that was developed against a suite can do well on that suite for the wrong reasons. So, we also score each version on tasks that nobody tuned against.
 
 1. **RBC's choice.** RBC says which pull request it would merge, and why.
-2. **A task that was held back.** LangChain gives each version a task that was not in the suite: Wednesday's finding, written as an analyst's issue.
+2. **A task that was held back.** LangChain gives each version a task that was not in the suite: the finding from this week's Harbor tasks, written as an analyst's issue.
 3. **A suite that nobody tuned against.** The three pull requests were developed against the `maintenance` suite. LangChain runs each version on a second suite with the same four issues and different hidden tests, and we compare the results with the first suite's.
-4. **The patch.** One version merges. Its patch for Wednesday's finding ships as a new version of the sandbox image, and the credit memo agent's tasks run again on it.
+4. **The patch.** One version merges. Its patch for that finding ships as a new version of the sandbox image, and the credit memo agent's tasks run again on it.
 
 ### 3. Harbor tasks in production
 
 The tasks join the agent's Harbor suite, and a new policy version makes the suite a required check. From then on the gate runs it on each change.
 
 - We read what the gate says about `main` under the new policy.
-- The coding agent's patch for Wednesday's finding ships as a new version of the sandbox image. The same tasks run again, and we compare the two results side by side in LangSmith.
+- The coding agent's patch for the finding ships as a new version of the sandbox image. The same tasks run again, and we compare the two results side by side in LangSmith.
 - A Release Approver approves the new version, and CI deploys it.
 
 ### 4. Automations
@@ -58,9 +62,9 @@ Here, we go through what runs without a person, and where each part is defined. 
 
 The approval before Production is the one step that needs a person. [Approval before Production](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#approval-before-production) explains who can give it.
 
-The review queue works like the automation from [session 2](SESSION_2_evaluator_workshop.md#4-align-the-judge):
+The review queue works like the automation from the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md#4-align-the-judge):
 
-- In session 2, an automation kept the fair-lending judge's alignment queue filled.
+- In week 1, an automation kept the fair-lending judge's alignment queue filled.
 - The review queue is the same kind of rule. It sends the runs that match a filter to an annotation queue.
 - For the coding agent, no evaluator grades a patch in Production, so a person reviews each run.
 - If we wanted a judge to make that check, those verdicts are the labels that we would align it with.

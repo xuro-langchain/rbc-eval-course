@@ -1,14 +1,14 @@
 # Evals series
 
-Six sessions over two weeks. Week 1 covers evaluators and review for a credit memo agent. Week 2 covers Harbor evaluations for a coding agent, and the automations that keep evaluation running in production.
+Six sessions over two weeks. Week 1 covers basic evaluation: evaluators and review for a credit memo agent. Week 2 covers advanced evaluation: Harbor evaluations for a coding agent, the automations that keep evaluation running in production, and LangSmith Engine.
 
 | Folder | Contents |
 |---|---|
-| `rbc-eval-course/`, this repository | The course: this outline, a page for each session, and the worked examples in [`examples/`](examples/) |
+| `rbc-eval-course/`, this repository | The course: this outline, a page for each session and each exercise, and the worked examples in [`examples/`](examples/) |
 | [`rbc-agents/`](https://github.com/xuro-langchain/rbc-agents) | The credit memo agent, and the coding agent in [`src/creditlib_maintainer/`](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer) |
-| [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The policy, the gate, and the roles and access rules. Used in sessions 1, 2, 3 and 6 |
+| [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The policy, the gate, and the roles and access rules. Used in sessions 1, 3 and 6, and in the week 1 exercise |
 
-The two code repositories are cloned into this one. Each session has one page, next to this file. The page says where each part happens: in `rbc-agents/`, in `pantheon-platform/`, or in LangSmith. The [README](README.md#the-three-folders) says what each folder is for.
+The two code repositories are cloned into this one. Each session that LangChain presents has one page, next to this file, and each week has one exercise page. The page says where each part happens: in `rbc-agents/`, in `pantheon-platform/`, or in LangSmith. The [README](README.md#the-three-folders) says what each folder is for.
 
 ## Before the first session
 
@@ -20,11 +20,13 @@ Both weeks follow the same order.
 
 | Day | Format |
 |---|---|
-| Monday | LangChain presents evaluation content and works through examples. RBC follows along |
-| Wednesday | RBC tests on their own end, and in the session works with LangChain to build, run and tune evaluators. The evaluations are then used to decide which improvement to build into the agent |
-| Friday | LangChain walks through agent improvements based on evaluation results, and reviews how to productionize the flow |
+| Monday | LangChain presents evaluation content and works through examples. RBC follows along. LangChain then goes through the week's exercise |
+| Wednesday | RBC meets the LangSmith product team, and hears about the roadmap |
+| Friday | RBC shows what it built in the week's exercise. LangChain then walks through agent improvements based on evaluation results, and reviews how to productionize the flow |
 
-## Week 1: Evaluation & Review
+RBC works on each week's exercise in its own time, between Monday and Friday.
+
+## Week 1: Basic evaluation
 
 ### Session 1 · The agent and example evaluators
 
@@ -33,24 +35,27 @@ LangChain reads a trace of the credit memo agent end to end, shows the evaluatio
 - Page: [Session 1](SESSION_1_agent_and_example_evaluators.md)
 - Background: [what the agent does](https://github.com/xuro-langchain/rbc-agents/blob/main/README.md#1-what-the-agent-does), [how we evaluate it](https://github.com/xuro-langchain/rbc-agents/blob/main/README.md#2-how-we-evaluate-it)
 - Worked examples: [`examples/`](examples/)
-- Exercise for session 2: propose evaluators for the credit memo agent, based on checks that matter in RBC's own credit work
+- This week's exercise: [build evaluators and choose a fix](EXERCISE_WEEK_1_evaluators.md)
 
-### Session 2 · Evaluator workshop
+### Week 1 exercise · Build evaluators and choose a fix
 
-RBC and LangChain build on RBC's proposals. We select the evaluators to build, run them on Staging traffic, and review their results in annotation queues.
+RBC proposes evaluators for the credit memo agent, builds them, runs them on Staging traffic, and reviews their results in annotation queues. RBC then scores three candidate fixes to the agent with those evaluators, and recommends which to merge.
 
-- Page: [Session 2](SESSION_2_evaluator_workshop.md)
+- Page: [Week 1 exercise](EXERCISE_WEEK_1_evaluators.md)
 - Reference: the [credit policy](https://github.com/xuro-langchain/rbc-agents/blob/main/data/credit_policy.md)
-- In the session: open a pull request with your evaluator in the [platform repository](https://github.com/xuro-langchain/rbc-pantheon-platform/)
-- Exercise for session 3: score three candidate fixes to the credit memo agent with the session's evaluators, and recommend which to merge
+- Given on Monday in session 1, and shown on Friday in session 3
+
+### Session 2 · The LangSmith product team
+
+RBC meets the LangSmith product team. The product team presents the roadmap, and RBC gives feedback and asks questions.
 
 ### Session 3 · Results, enterprise readiness and CI/CD
 
-LangChain compares Wednesday's evaluators with the platform team's reference evaluators, and walks through RBC's recommendation and the candidates' scores. LangChain then covers how the evaluations run in CI/CD, and how access to production data and release approval work.
+RBC shows the evaluators it built in the exercise, and the fix it would merge. LangChain compares them with the platform team's reference evaluators, and walks through the candidates' scores. LangChain then covers how the evaluations run in CI/CD, and how access to production data and release approval work.
 
 - Page: [Session 3](SESSION_3_results_readiness_cicd.md)
 
-## Week 2: Harbor Evaluations & Automations
+## Week 2: Advanced evaluation
 
 ### Session 4 · Harbor and example tasks
 
@@ -58,19 +63,22 @@ LangChain introduces Harbor with a worked example, and then the coding agent and
 
 - Page: [Session 4](SESSION_4_harbor_and_example_tasks.md)
 - Background: the [coding agent's README](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer/README.md)
-- Exercise for session 5: propose Harbor tasks for the credit memo agent, for cases that matter in RBC's own work
+- This week's exercise: [write Harbor tasks and choose an improvement](EXERCISE_WEEK_2_harbor_tasks.md)
 
-### Session 5 · Harbor task workshop
+### Week 2 exercise · Write Harbor tasks and choose an improvement
 
-RBC and LangChain build on RBC's proposals. We write the tasks, run them in CI, and tune them.
+RBC proposes Harbor tasks for the credit memo agent, writes them, runs them in CI, and tunes them. RBC then compares three candidate improvements to the coding agent, and recommends which to merge.
 
-- Page: [Session 5](SESSION_5_harbor_task_workshop.md)
-- In the session: open a pull request with your Harbor tasks
-- Exercise for session 6: score three candidate improvements to the coding agent, and recommend which to merge
+- Page: [Week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md)
+- Given on Monday in session 4, and shown on Friday in session 6
+
+### Session 5 · The LangSmith product team
+
+RBC meets the LangSmith product team for the second time. The topics follow from the first session and from what RBC has built so far.
 
 ### Session 6 · Results, automations and Engine
 
-LangChain compares Wednesday's tasks with the platform team's reference Harbor tasks, and walks through RBC's recommendation and the candidates' scores. We then cover Harbor in production, the automations that keep evaluation running, and LangSmith Engine's findings.
+RBC shows the Harbor tasks it wrote in the exercise, and the improvement it would merge. LangChain compares them with the platform team's reference Harbor tasks, and walks through the candidates' scores. We then cover Harbor in production, the automations that keep evaluation running, and LangSmith Engine's findings.
 
 - Page: [Session 6](SESSION_6_results_automations_engine.md)
 
