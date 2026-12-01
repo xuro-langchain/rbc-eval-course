@@ -33,9 +33,7 @@ The experiment includes the harder requests that LangChain added to the dataset 
 
 ### 3. The candidate improvements
 
-This is where the exercise for session 3 comes in. RBC says which of the three pull requests it would merge, and why.
-
-Then LangChain shows how the three score on the reference evaluators, and merges one of them.
+We walk through how to compare the candidates' results with our evaluators, and we choose which one to merge.
 
 ### 4. CI/CD
 
