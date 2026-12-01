@@ -1,11 +1,13 @@
 # Session 5 · Harbor task workshop
 
-Week 2, Wednesday. RBC brings task ideas, and we work through some of them live: write, run and tune.
+Week 2, Wednesday. RBC brings task ideas. We write some of them together, run them in CI, and tune them.
+
+In production, the team that owns an agent writes the tasks that test it, and those tasks need checking as much as the agent does. This session follows a task from an idea to a pull request with results that we can explain.
 
 ## Goals
 
 - Write a Harbor task and run it in CI
-- Tune it: check the task before trusting what it says about the agent
+- Tune it, so that we can trust what it says about the agent
 - Tell a wrong test from a wrong agent
 
 ## Prepare
@@ -15,7 +17,7 @@ Week 2, Wednesday. RBC brings task ideas, and we work through some of them live:
 
 ## Where we work
 
-Everything in the terminal happens in `rbc-agents/`. The platform repository is not used in this session.
+Everything in the terminal happens in `rbc-agents/`, because the agent's team owns its Harbor tasks. We don't use the platform repository in this session. It comes back on Friday, when the platform team makes the suite a required check.
 
 | Part | Where |
 |---|---|
@@ -79,7 +81,7 @@ This exercise is about the coding agent. Three pull requests in the [agent repos
 3. Open the Creditlib Maintainer agent and look at what its runs cost.
 4. Recommend the one you would merge, and say what result would change your mind.
 
-Decide from the experiments before you read the code.
+Try to decide from the experiments first, and read the code of the three pull requests afterwards.
 
 ### Optional
 

@@ -2,6 +2,8 @@
 
 Week 2, Monday. LangChain presents, and RBC follows along.
 
+In production, some agents do work that a score on the answer can't check, such as an agent that changes code. For those, we test what the agent leaves behind. This week is about that kind of evaluation, with Harbor.
+
 ## Goals
 
 - Know the three parts of a Harbor task
@@ -16,7 +18,7 @@ Week 2, Monday. LangChain presents, and RBC follows along.
 
 ## Where we work
 
-Everything in the terminal this week happens in `rbc-agents/`. A Harbor task tests an agent, so the tasks live with the agents.
+LangChain runs each step in this session, and you follow along. Everything in the terminal this week happens in `rbc-agents/`. A Harbor task tests one agent, so the agent's team owns the tasks and keeps them next to the agent.
 
 | Part | Where |
 |---|---|
@@ -29,7 +31,7 @@ Everything in the terminal this week happens in `rbc-agents/`. A Harbor task tes
 
 ### 1. Harbor
 
-Week 1's evaluators scored what the agent returned. Harbor scores the files the agent leaves behind. A task has three parts:
+In week 1, our evaluators scored what the agent returned. Harbor scores the files that the agent leaves behind. A task has three parts:
 
 - **Instruction**: the request to the agent
 - **Environment**: the sandbox it runs in, built from the same image as production
@@ -51,7 +53,7 @@ harbor/run.sh <suite>                                    # the agent
 
 We then open the run in LangSmith. It is an experiment, with one row for each trial and one score for each of the verifier's checks.
 
-The last two commands need a model key in `rbc-agents/.env`. Without one, CI runs your tasks when you open a pull request.
+The last two commands need a model key in `rbc-agents/.env`. If you have none, CI runs your tasks when you open a pull request.
 
 ### 3. The coding agent
 
@@ -69,7 +71,7 @@ LangChain runs the suite.
 harbor/run.sh maintenance
 ```
 
-**One trial.** We open one trial in LangSmith and read three things: the issue, the agent's last message, and the verifier's four checks.
+**One trial.** We open one trial in LangSmith. We read the issue, then the agent's last message, and then the verifier's four checks.
 
 **The agent in LangSmith.** The agent is registered as a Coding agent. Its page lists a thread for each issue it worked on, with the cost of the thread and the pull request it produced.
 

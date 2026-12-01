@@ -2,6 +2,8 @@
 
 Week 2, Friday. LangChain presents the reference tasks and the candidates' scores, and then how Harbor tasks run in production and how to automate evaluation improvements.
 
+In production, the checks have to keep running after the people who wrote them move on to other work. This session shows the Harbor suite becoming a required check, and then each part of the flow that runs with no person involved.
+
 ## Goals
 
 - Compare your Harbor tasks with the reference tasks, and read their results
@@ -16,7 +18,9 @@ Week 2, Friday. LangChain presents the reference tasks and the candidates' score
 
 ## Where we work
 
-LangChain presents this session, and you follow along by reading.
+LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork.
+
+The new policy and each automation are in `pantheon-platform/`. The platform team decides which evaluations an agent has to pass, so it also owns the rules that run them.
 
 | Part | Where |
 |---|---|
@@ -51,7 +55,7 @@ The tasks join the agent's Harbor suite, and a new policy version makes the suit
 
 ### 4. Automations
 
-What runs without a person, and where each part is defined. Most of it is defined in the platform repository, and the agent repository's workflows call it.
+Here, we go through what runs without a person, and where each part is defined. The platform repository defines most of it, and the agent repository's workflows call it.
 
 | Automation | Trigger | Defined in |
 |---|---|---|
@@ -81,7 +85,7 @@ Each week followed the same path:
 
 The checks stay in the policy, so the gate tests for each problem on every future change.
 
-Two more things about a coding agent:
+For a coding agent, we also saw that:
 
 - A suite that a change was developed against can overstate how good the change is.
 - A held-back task and an unseen suite show how a version does on cases it was not tuned for.
