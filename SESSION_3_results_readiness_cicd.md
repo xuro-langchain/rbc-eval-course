@@ -2,7 +2,7 @@
 
 Week 1, Friday. LangChain presents the reference evaluators and the candidates' scores, and then how to productionize the flow.
 
-Today the platform team makes this week's checks a requirement. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
+Today the platform team takes the checks from the previous sessions and makes them a requirement. This is how a compliance flow can look in production. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
 
 LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork, so that the shared repositories stay as they are.
 
