@@ -23,9 +23,7 @@ Your recommendation from the exercise for session 3: which of the three pull req
 
 ### 1. The reference evaluators
 
-On Wednesday, we built our own evaluators. The platform team has also written evaluators for this agent, one of each kind, and we call those the reference evaluators.
-
-LangChain opens each one next to what we built. We look at what each one checks, and at a memo where the two give different answers.
+The platform team has its own evaluators for this agent. LangChain shows them, and we compare them with the evaluators that we built in session 2.
 
 ### 2. Reading the scores
 
