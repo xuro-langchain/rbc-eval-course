@@ -33,7 +33,7 @@ LangChain shows the evaluators that the platform team wrote for this agent, one 
 
 ### 2. Reading the scores
 
-We read the reference evaluators' scores on the current version of the agent: what each score means, which runs fail, and why.
+We read the reference evaluators' scores on the current version of the agent: what each score means, which runs fail, and why. The experiment has 111 memos: the 37 requests of the certification dataset, which now include the 21 harder ones from production, each run three times.
 
 ### 3. The candidate improvements
 

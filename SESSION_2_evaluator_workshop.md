@@ -151,7 +151,9 @@ The script commits your code evaluators and pushes your branch. Open the link th
 
 Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose a fix to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
 
-The gate ran each fix on the certification dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
+LangChain also makes the certification dataset harder first. It adds 21 requests taken from production, such as a request that says a waiver was already granted. The dataset goes from 16 requests to 37, and the gate runs each one three times, so an experiment has 111 memos where Monday's had 48. The agent on `main` passes Monday's 16 requests, so on those alone the three fixes would score the same as `main`.
+
+The gate ran `main` and each fix on the harder dataset, so each one has an experiment with 111 memos. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
 
 1. Open each pull request and read the gate's comment.
 2. Add your scores to the experiments.
