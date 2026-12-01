@@ -39,7 +39,7 @@ We walk through how to compare the candidates' results with our evaluators, and 
 
 So far, we ran the evaluators by hand. Here, we look at how to make these evaluations run continuously, through CI/CD.
 
-- The platform team adds the reference evaluators to its policy, which is the list of checks that each agent has to pass. We read the change in [`pantheon-platform/policy/policy.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/policy/policy.yaml) and [`pantheon-platform/agents/credit-memo.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/agents/credit-memo.yaml).
+- The platform team adds the reference evaluators to its policy, which is the list of checks that each agent has to pass. This involves pushing changes to [`pantheon-platform/policy/policy.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/policy/policy.yaml) and [`pantheon-platform/agents/credit-memo.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/agents/credit-memo.yaml).
 - The platform team also owns the gate. The gate is the CI job that runs those checks on a change to an agent, and says if the change is certified.
 - The agent's repository runs the gate from one line in [`rbc-agents/.github/workflows/certify.yml`](https://github.com/xuro-langchain/rbc-agents/blob/main/.github/workflows/certify.yml). So, every pull request to the agent is tested with the platform team's current checks.
 - The gate posts its result as a comment on the pull request. We read its comment on each of the three pull requests.
