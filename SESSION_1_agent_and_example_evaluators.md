@@ -44,7 +44,7 @@ We compare two experiments on it, an early prototype and the current version, to
 
 To follow along, open **Datasets & Experiments**, and then `credit-memo-certification`.
 
-### 3. Four worked examples
+### 3. Evaluator types
 
 The evaluators in this series are of four kinds. They differ in what they read, and that decides where each one can run. An online evaluator scores the agent's real traffic, where there is no reference to compare with. An offline evaluator scores an experiment on a dataset, where each request has a reference memo.
 
@@ -57,13 +57,17 @@ LangChain writes and runs one evaluator of each kind. The finished examples are 
 | LLM judge | Online | [`concise_rationale.md`](examples/concise_rationale.md) | Is the rationale short enough for a committee? |
 | Trajectory | Online | [`tool_results.py`](examples/tool_results.py) | How many tool results did the agent read? |
 
-**Send a question to the agent.** The three online examples score the agent's Staging traffic. So, for each one, we create the evaluator, send the agent a question, and read the score on the new trace. The [appendix](#appendix-the-examples-from-a-terminal) has a terminal command for each example.
+#### Sending a question to the agent
+
+The three online examples score the agent's Staging traffic. So, for each one, we create the evaluator, send the agent a question, and read the score on the new trace. The [appendix](#appendix-the-examples-from-a-terminal) has a terminal command for each example.
 
 In LangSmith, open **Deployments**, select the credit memo agent's Staging deployment, and open **Studio**. Add a human message with the question, and submit it.
 
 An online evaluator scores the runs that arrive after you create it. The score shows on the trace a few minutes after the run ends.
 
-**Code, no reference: `ratios_in_range`.** This one is online. We use a code evaluator when the rule can be written exactly. It costs almost nothing, it gives the same answer each time, and it needs no reference, so it can run on production traffic.
+#### Code evaluator, no reference
+
+The example is `ratios_in_range`, and it is online. We use a code evaluator when the rule can be written exactly. It costs almost nothing, it gives the same answer each time, and it needs no reference, so it can run on production traffic.
 
 1. Open the Credit Memo Agent, switch to **Staging**, and open the **Online Evaluators** tab.
 2. Add a new code evaluator, and name it `ratios_in_range_<your-name>`.
@@ -89,7 +93,9 @@ An online evaluator scores the runs that arrive after you create it. The score s
 
 **You should see** `ratios_in_range` with a score of 1 on the new Staging trace.
 
-**Code, with a reference: `fiscal_year_matches`.** This one is offline. We compare with a reference when the right answer is known for each request. That is true only on a dataset, so this kind scores an experiment, and there is no question to send. The example scores an experiment that already exists, and no agent runs. The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
+#### Code evaluator, with a reference
+
+The example is `fiscal_year_matches`, and it is offline. We compare with a reference when the right answer is known for each request. That is true only on a dataset, so this kind scores an experiment, and there is no question to send. The example scores an experiment that already exists, and no agent runs. The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
 
 **In `rbc-agents/`:**
 
@@ -99,7 +105,9 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 **You should see** a line such as `fiscal_year_matches: 48 of 48 runs`, and a new score column on the experiment in LangSmith.
 
-**LLM judge: `concise_rationale`.** This one is online. We use an LLM judge when the check needs judgement that code can't express, such as whether a rationale is short enough. A judge can be wrong, so in session 2 we check one against a person's verdicts. LangChain creates the judge in the session.
+#### LLM judge
+
+The example is `concise_rationale`, and it is online. We use an LLM judge when the check needs judgement that code can't express, such as whether a rationale is short enough. A judge can be wrong, so in session 2 we check one against a person's verdicts. LangChain creates the judge in the session.
 
 1. In the **Online Evaluators** tab of the agent's Staging environment, add an LLM-as-a-judge evaluator. Name it `concise_rationale_<your-name>`.
 2. Paste this prompt:
@@ -129,7 +137,9 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 **You should see** `concise_rationale` with a score of 0 and one sentence that says why. The agent writes long rationales, so the judge fails most memos.
 
-**Trajectory: `tool_results`.** This one is online, and it scores a whole thread where the others score one run. We use a trajectory evaluator when the question is about what the agent did, and the memo alone can't answer it.
+#### Trajectory evaluator
+
+The example is `tool_results`. It is online, and it scores a whole thread where the others score one run. We use a trajectory evaluator when the question is about what the agent did, and the memo alone can't answer it.
 
 1. In the **Online Evaluators** tab, add a new code evaluator. Name it `tool_results_<your-name>`.
 2. Select **Enable advanced features**. Then switch the **Runs** / **Threads** toggle to **Threads**, and under **Evaluator input** choose **Trajectory**.
