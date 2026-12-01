@@ -179,7 +179,7 @@ Each pull request is tested by the gate, which is the CI job that runs the requi
    uv run --env-file .env python ../examples/score_candidates.py
    ```
 
-   **You should see** one table, with a row for each of your evaluators and a column for `main` and for each fix. Each experiment in LangSmith now has your scores too, as new columns: open **Datasets & Experiments**, then `credit-memo-certification`.
+   **You should see** one table, with a row for each of your evaluators and a column for `main` and for each fix. Each experiment in LangSmith now has your scores too, as new columns: open **Datasets & Experiments**, then `credit-memo-certification`. The experiments also have a `fair_lending` column, from the judge that we aligned in part 4.
 
 3. Recommend the fix you would merge, and bring the table.
 
