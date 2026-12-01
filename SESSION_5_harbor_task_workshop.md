@@ -21,13 +21,13 @@ Everything in the terminal happens in `rbc-agents/`, because the agent's team ow
 
 ### 1. Ideas
 
-A suite tells us about the cases that it covers. So, the first question for each task is what it covers that the starter suite does not.
+For each proposed task, we ask what it covers that the starter suite does not.
 
 We go through the borrowers that RBC proposes, and check that the tasks cover borrowers that the starter suite does not. We pick the ones to write.
 
 ### 2. Write and run
 
-We write the expected values by hand, from the borrower's statements. A task is only as good as these values, which is why we check them in part 3.
+We write the expected values by hand, from the borrower's statements. If these values are wrong, the task fails a correct memo, so we check them in part 3.
 
 1. Make a branch and create the tasks.
 

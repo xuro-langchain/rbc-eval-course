@@ -105,7 +105,7 @@ When a dataset has a reference memo for each request, we can check the memo agai
 
 ### 3. Review
 
-Before we rely on an evaluator, we read some of the runs that it scored. An evaluator can be wrong in two ways: it can fail a good memo, or it can pass a bad one. We look for both.
+Before we rely on an evaluator, we read some of the runs that it scored. We look for good memos that it failed, and for bad memos that it passed.
 
 1. In the agent's Staging environment, filter the runs by your evaluator's score.
 2. Open some runs that it failed and some that it passed. For each one, read the memo and decide if the evaluator is right.

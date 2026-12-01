@@ -165,7 +165,7 @@ The example is `tool_results`. It is online, and it scores a whole thread where 
 
 ### 4. What is not evaluated yet
 
-An evaluator tells us only about the thing that it checks. So, last, we look at what today's required checks cover, and at two scores that the agent has and that no check requires.
+Last, we look at what today's required checks cover, and at what they leave out. We also look at two scores that the agent has and that no check requires.
 
 ## Exercise for session 2
 
