@@ -4,7 +4,7 @@ Setup only needs to be run once, and takes about 20 minutes. Each step ends with
 
 ## Overview
 
-The series is set up like a bank that runs agents in production. One team owns an agent, and a platform team decides which evaluations each agent has to pass before a change reaches production. LangSmith holds the traces and the scores that both teams work from.
+For our demo, the series is set up like a bank that runs agents in production. A fictional agent team owns an agent, and a fictional platform team decides which evaluations each agent has to pass before a change reaches production. LangSmith holds the traces and the scores that both teams work from.
 
 The series uses four shared resources:
 

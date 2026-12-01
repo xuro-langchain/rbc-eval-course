@@ -2,7 +2,7 @@
 
 Week 1, Monday. LangChain presents, and RBC follows along.
 
-The series is set up like a bank that runs agents in production, with one team that owns the agent and a platform team that owns the checks. This session covers the agent team's side. We look at the agent, the evaluations that it has today, and the kinds of evaluator that we can add.
+In our demo, a fictional agent team owns the credit memo agent, and a fictional platform team owns the checks that it has to pass. This session covers the agent team's side. We look at the agent, the evaluations that it has today, and the kinds of evaluator that we can add.
 
 ## Goals
 

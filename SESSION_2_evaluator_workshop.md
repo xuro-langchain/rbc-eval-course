@@ -2,7 +2,7 @@
 
 Week 1, Wednesday. RBC brings evaluator ideas. We build them together, run them on Staging traffic, review what they score, and align one LLM judge.
 
-Today RBC plays the team that knows the credit rules. We take an idea for a check, build it as an evaluator, check its verdicts, and propose it to the platform team, which reviews it before it applies to the agent.
+Today RBC plays the team that knows the credit rules. We take an idea for a check, build it as an evaluator, check its verdicts, and propose it to our fictional platform team, which reviews it before it applies to the agent.
 
 Most of this session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
 

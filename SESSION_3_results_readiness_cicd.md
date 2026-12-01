@@ -2,7 +2,7 @@
 
 Week 1, Friday. LangChain presents the reference evaluators and the candidates' scores, and then how to productionize the flow.
 
-Today the platform team takes the checks from the previous sessions and makes them a requirement. This is how a compliance flow can look in production. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
+Today our fictional platform team takes the checks from the previous sessions and makes them a requirement. This is how a compliance flow can look in production. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
 
 LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
 
@@ -23,7 +23,7 @@ Your recommendation from the exercise for session 3: which of the three pull req
 
 ### 1. The reference evaluators
 
-The platform team has its own evaluators for this agent. LangChain shows them, and we compare them with the evaluators that we built in session 2.
+For our demo, we prebuilt some evaluators that our fictional platform team uses for agent certification. We call them the reference evaluators. LangChain shows them, and we compare them with the evaluators that we built in session 2.
 
 ### 2. Reading the scores
 

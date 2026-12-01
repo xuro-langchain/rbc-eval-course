@@ -2,7 +2,7 @@
 
 Week 2, Friday. LangChain presents the reference tasks and the candidates' scores, and then how Harbor tasks run in production and how to automate evaluation improvements.
 
-Today the platform team makes the Harbor suite a required check. Then we go through each part of the flow that runs with no person involved.
+Today our fictional platform team makes the Harbor suite a required check. Then we go through each part of the flow that runs with no person involved.
 
 LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. Feel free to test your own changes after the session, on your own branch.
 
@@ -24,9 +24,7 @@ The new policy and each automation are in `pantheon-platform/`. The platform tea
 
 ### 1. The reference tasks
 
-On Wednesday, we wrote our own tasks. As in week 1, the platform team has its own for the same agent, and we compare the two to see what each set covers.
-
-LangChain shows the Harbor tasks that the platform team wrote.
+For our demo, we prebuilt some Harbor tasks that our fictional platform team uses for agent certification. We call them the reference tasks. LangChain shows them, and we compare them with the tasks that we wrote in session 5.
 
 ### 2. The candidate improvements
 
