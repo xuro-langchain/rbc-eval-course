@@ -27,7 +27,7 @@ For our demo, we prebuilt some evaluators that our fictional platform team uses 
 
 ### 2. Reading the scores
 
-Now, we look at how the current version of the agent scores on the reference evaluators. For each score, we open a memo that failed and read why it failed.
+We walk through what our fictional platform team might do when it inspects an agent's results. We look at how the current version of the agent scores on the reference evaluators, and for each score we open a memo that failed.
 
 The experiment includes the harder requests that LangChain added to the dataset after session 2.
 
