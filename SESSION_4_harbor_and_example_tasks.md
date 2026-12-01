@@ -54,7 +54,12 @@ The second half of the session is about the second agent in the agent repository
 
 **The agent.** `creditlib-maintainer` takes an issue that an analyst wrote and patches the bank's statement library. [Its README](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer/README.md#1-what-the-agent-does) has an example issue and the steps the agent takes.
 
-**Its Harbor suite.** Many different patches can fix one issue, so there is no reference patch to compare with. Each task in [`rbc-agents/harbor/tasks/maintenance/`](https://github.com/xuro-langchain/rbc-agents/tree/main/harbor/tasks/maintenance) is one issue, and its verifier runs tests that the agent never saw against the code the agent leaves. The [README](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer/README.md#the-four-checks) lists the four checks.
+**Its Harbor suite.**
+
+- Many different patches can fix one issue, so there is no reference patch to compare with.
+- Each task in [`rbc-agents/harbor/tasks/maintenance/`](https://github.com/xuro-langchain/rbc-agents/tree/main/harbor/tasks/maintenance) is one issue.
+- The task's verifier runs tests that the agent never saw, against the code that the agent leaves.
+- The [README](https://github.com/xuro-langchain/rbc-agents/blob/main/src/creditlib_maintainer/README.md#the-four-checks) lists the four checks.
 
 LangChain runs the suite.
 

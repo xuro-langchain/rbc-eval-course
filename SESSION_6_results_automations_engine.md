@@ -60,7 +60,12 @@ Here, we go through what runs without a person, and where each part is defined. 
 
 The approval before Production is the one step that needs a person. [Approval before Production](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#approval-before-production) explains who can give it.
 
-In [session 2](SESSION_2_evaluator_workshop.md#4-align-the-judge), an automation kept the fair-lending judge's alignment queue filled. The review queue is the same kind of rule: it sends the runs that match a filter to an annotation queue. For the coding agent, no evaluator grades a patch in Production, so a person reviews each run. Those verdicts are the labels that we would align a judge with, if we wanted a judge to make that check.
+The review queue works like the automation from [session 2](SESSION_2_evaluator_workshop.md#4-align-the-judge):
+
+- In session 2, an automation kept the fair-lending judge's alignment queue filled.
+- The review queue is the same kind of rule. It sends the runs that match a filter to an annotation queue.
+- For the coding agent, no evaluator grades a patch in Production, so a person reviews each run.
+- If we wanted a judge to make that check, those verdicts are the labels that we would align it with.
 
 ### 5. Engine
 

@@ -83,7 +83,12 @@ A trajectory evaluator reads each tool that the agent called and what came back.
 
 2. Open the file and write your measurement where the comment says.
 3. Run the command that step 1 printed. It runs your function on the latest Staging threads, and it writes nothing to LangSmith.
-4. To run it on live traffic, open the **Online Evaluators** tab and add a new code evaluator. Select **Enable advanced features**. Then switch the **Runs** / **Threads** toggle to **Threads**, and under **Evaluator input** choose **Trajectory**. Paste your function, and select **Create**.
+4. To run it on live traffic, add it in LangSmith:
+   1. Open the **Online Evaluators** tab and add a new code evaluator.
+   2. Select **Enable advanced features**.
+   3. Switch the **Runs** / **Threads** toggle to **Threads**.
+   4. Under **Evaluator input**, choose **Trajectory**.
+   5. Paste your function, and select **Create**.
 
 Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-evaluators#evaluate-threads)
 

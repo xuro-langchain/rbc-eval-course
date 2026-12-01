@@ -79,7 +79,11 @@ Try to decide from the experiments first, and read the code of the three pull re
 
 ### Optional
 
-Turn an issue from [`rbc-agents/src/creditlib_maintainer/issues/`](https://github.com/xuro-langchain/rbc-agents/tree/main/src/creditlib_maintainer/issues) into a Harbor task in `rbc-agents/harbor/tasks/<your-name>/`, with tests the agent can't see. Start from a copy of a task in [`rbc-agents/harbor/tasks/maintenance/`](https://github.com/xuro-langchain/rbc-agents/tree/main/harbor/tasks/maintenance).
+Write a Harbor task for the coding agent:
+
+1. Choose an issue from [`rbc-agents/src/creditlib_maintainer/issues/`](https://github.com/xuro-langchain/rbc-agents/tree/main/src/creditlib_maintainer/issues).
+2. Copy a task from [`rbc-agents/harbor/tasks/maintenance/`](https://github.com/xuro-langchain/rbc-agents/tree/main/harbor/tasks/maintenance) to `rbc-agents/harbor/tasks/<your-name>/`.
+3. Change the copy into a task for your issue, with tests that the agent can't see.
 
 ## Recap
 
