@@ -47,7 +47,7 @@ RBC proposes evaluators for the credit memo agent, builds them, runs them on Sta
 
 ### Session 2 · The LangSmith product team
 
-RBC meets the LangSmith product team. The product team presents the roadmap, and RBC gives feedback and asks questions.
+RBC meets the LangSmith product team. The topics are inline guardrails, governance, and the evaluation roadmap. RBC gives feedback and asks questions.
 
 ### Session 3 · Results, enterprise readiness and CI/CD
 
@@ -74,7 +74,7 @@ RBC proposes Harbor tasks for the credit memo agent, writes them, runs them in C
 
 ### Session 5 · The LangSmith product team
 
-RBC meets the LangSmith product team for the second time. The topics follow from the first session and from what RBC has built so far.
+RBC meets the LangSmith product team for the second time. The topic is red teaming.
 
 ### Session 6 · Results, automations and Engine
 
