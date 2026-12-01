@@ -32,6 +32,8 @@ The starter tasks are in [`rbc-agents/harbor/tasks/starter/`](https://github.com
 
 ### 2. A worked example
 
+We write one task from start to finish, to see what each part is for. We run the reference solution before the agent, because a task that its own solution can't pass tells us nothing about the agent.
+
 LangChain writes a task for one borrower and runs it.
 
 **In `rbc-agents/`:**

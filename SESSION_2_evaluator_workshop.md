@@ -25,13 +25,19 @@ In LangSmith, name what you create `<feedback key>_<your-name>`, for example `po
 
 ### 1. Ideas
 
+A good evaluator starts from a rule that somebody at the bank cares about. For each idea, we ask what it would catch, and whether it could pass a bad memo or fail a good one.
+
 We review the proposed evaluators and choose the ones to test.
 
 ### 2. Build and run
 
+We build each evaluator against real traffic, because an evaluator that looks right on paper can still fail good memos. So, each kind below ends with a run on Staging, and we open one of the runs that failed.
+
 We work in the agent's **Staging** environment for all of this part.
 
 **Code evaluator, no reference**
+
+We start with code, because it is the cheapest check to run and the easiest to trust. It fits a rule that can be written exactly.
 
 1. Choose a feedback key, such as `declines_when_required`, and start your evaluator from the template.
 
@@ -51,6 +57,8 @@ We work in the agent's **Staging** environment for all of this part.
 
 **LLM judge**
 
+We use a judge for a rule that takes reading, such as how a rationale argues for its decision.
+
 1. In LangSmith: **Tracing**, then **Credit Memo Agent**, switch to **Staging**.
 2. Open the **Online Evaluators** tab and add an LLM-as-a-judge evaluator.
 3. Write a prompt that describes a pass and a fail, and map the memo into it. [`examples/concise_rationale.md`](examples/concise_rationale.md) is a working example.
@@ -60,7 +68,7 @@ Docs: [LLM-as-a-judge evaluators](https://docs.langchain.com/langsmith/online-ev
 
 **Trajectory evaluator**
 
-A trajectory evaluator reads what the agent did: each tool it called, and what came back.
+A trajectory evaluator reads what the agent did, which is each tool that it called and what came back. Two versions of an agent can write the same memo and still differ in what they did, so this kind can tell them apart where the others can't.
 
 1. Open a Staging thread and choose something to measure in its trajectory. Then choose a feedback key, such as `policy_searches`, and start your evaluator from the template.
 
@@ -80,6 +88,8 @@ Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-eval
 
 **Offline evaluator, with a reference**
 
+When a dataset has a reference memo for each request, we can check the memo against it. This kind belongs to the agent's team, and it scores experiments.
+
 1. Choose a feedback key, and start your evaluator from the template.
 
    **In `rbc-agents/`:**
@@ -95,7 +105,7 @@ Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-eval
 
 ### 3. Review
 
-Before we rely on an evaluator, we read some of the runs that it scored.
+Before we rely on an evaluator, we read some of the runs that it scored. An evaluator can be wrong in two ways: it can fail a good memo, or it can pass a bad one. We look for both.
 
 1. In the agent's Staging environment, filter the runs by your evaluator's score.
 2. Open some runs that it failed and some that it passed. For each one, read the memo and decide if the evaluator is right.

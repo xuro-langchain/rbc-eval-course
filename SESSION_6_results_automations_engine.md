@@ -24,11 +24,13 @@ The new policy and each automation are in `pantheon-platform/`. The platform tea
 
 ### 1. The reference tasks
 
-LangChain shows the Harbor tasks that the platform team wrote, and we compare them with ours.
+On Wednesday, we wrote our own tasks. As in week 1, the platform team has its own for the same agent, and we compare the two to see what each set covers.
+
+LangChain shows the Harbor tasks that the platform team wrote.
 
 ### 2. The candidate improvements
 
-This part is about the coding agent.
+This part is about the coding agent. A version that was developed against a suite can do well on that suite for the wrong reasons. So, we also score each version on tasks that nobody tuned against.
 
 1. **RBC's choice.** RBC says which pull request it would merge, and why.
 2. **A task that was held back.** LangChain gives each version a task that was not in the suite: Wednesday's finding, written as an analyst's issue.
