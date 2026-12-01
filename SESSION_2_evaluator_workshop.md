@@ -25,9 +25,9 @@ In LangSmith, name what you create `<feedback key>_<your-name>`, for example `po
 
 ### 1. Ideas
 
-A good evaluator starts from a rule that somebody at the bank cares about. For each idea, we ask what it would catch, and whether it could pass a bad memo or fail a good one.
+We go through the evaluators that RBC proposed in the exercise for session 2. For each one, we look at which rule in the credit policy it checks. Then we ask two questions: could it pass a bad memo, and could it fail a good one?
 
-We review the proposed evaluators and choose the ones to test.
+From these, we choose the ones to build.
 
 ### 2. Build and run
 
