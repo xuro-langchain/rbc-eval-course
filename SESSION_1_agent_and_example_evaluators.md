@@ -2,7 +2,7 @@
 
 Week 1, Monday. LangChain presents, and RBC follows along.
 
-In production, the team that owns an agent has to show that the agent works before a change ships. This session is the starting point for that: the agent, the evaluations that it has today, and the kinds of evaluator that we can add.
+The series is set up like a bank that runs agents in production, with one team that owns the agent and a platform team that owns the checks. This session covers the agent team's side. We look at the agent, the evaluations that it has today, and the kinds of evaluator that we can add.
 
 ## Goals
 
@@ -13,16 +13,6 @@ In production, the team that owns an agent has to show that the agent works befo
 ## Prepare
 
 Finish [Session 0 · Setup](SESSION_0_setup.md). `scripts/check_setup.py` should end with `You are ready for the first session.`
-
-## Where we work
-
-| Part | Where |
-|---|---|
-| 1. The agent | LangSmith. To send your own request, `rbc-agents/` |
-| 2. The evaluations it has today | LangSmith |
-| 3. Four worked examples | LangSmith, for the three online examples. The offline example runs from `rbc-agents/`. The finished files are in `examples/` in this folder |
-| 4. What is not evaluated yet | LangSmith |
-| Exercise for session 2 | LangSmith, and `rbc-agents/data/credit_policy.md` |
 
 ## Agenda
 

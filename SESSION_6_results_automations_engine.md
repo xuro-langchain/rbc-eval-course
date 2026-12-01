@@ -2,7 +2,11 @@
 
 Week 2, Friday. LangChain presents the reference tasks and the candidates' scores, and then how Harbor tasks run in production and how to automate evaluation improvements.
 
-In production, the checks have to keep running after the people who wrote them move on to other work. This session shows the Harbor suite becoming a required check, and then each part of the flow that runs with no person involved.
+Today the platform team makes the Harbor suite a required check. Then we go through each part of the flow that runs with no person involved.
+
+LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork.
+
+The new policy and each automation are in `pantheon-platform/`. The platform team decides which evaluations an agent has to pass, so it also owns the rules that run them.
 
 ## Goals
 
@@ -15,20 +19,6 @@ In production, the checks have to keep running after the people who wrote them m
 
 - Your tasks from Wednesday, and what they showed
 - Your recommendation from the exercise for session 6: which coding-agent pull request you would merge
-
-## Where we work
-
-LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork.
-
-The new policy and each automation are in `pantheon-platform/`. The platform team decides which evaluations an agent has to pass, so it also owns the rules that run them.
-
-| Part | Where |
-|---|---|
-| 1. The reference tasks | `rbc-agents/harbor/tasks/`, and LangSmith |
-| 2. The candidate improvements | The pull requests in the agent repository on GitHub, and LangSmith |
-| 3. Harbor tasks in production | `pantheon-platform/policy/` for the new policy version. `rbc-agents/` for the suite and the image. LangSmith for the results |
-| 4. Automations | `pantheon-platform/`, where each automation is defined |
-| 5. Engine | LangSmith |
 
 ## Agenda
 

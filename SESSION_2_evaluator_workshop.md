@@ -2,7 +2,9 @@
 
 Week 1, Wednesday. RBC brings evaluator ideas. We build them together, run them on Staging traffic, review what they score, and align one LLM judge.
 
-In production, the people who know the business rules are the ones who can say what a good memo is. This session follows the path that their idea takes: it becomes an evaluator, a person checks its verdicts, and the platform team reviews it before it applies to the agent.
+Today RBC plays the team that knows the credit rules. We take an idea for a check, build it as an evaluator, check its verdicts, and propose it to the platform team, which reviews it before it applies to the agent.
+
+Most of this session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
 
 ## Goals
 
@@ -18,22 +20,6 @@ In production, the people who know the business rules are the ones who can say w
 - `YOUR_NAME` in both `.env` files, from Session 0, step 5. The scripts in this session put your name on what they create
 
 In LangSmith, name what you create `<feedback key>_<your-name>`, for example `policy_applied_priya`.
-
-## Where we work
-
-Most of this session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
-
-| Part | Where |
-|---|---|
-| 1. Ideas | Discussion |
-| 2. Build and run: code evaluator | `pantheon-platform/` |
-| 2. Build and run: trajectory evaluator | `pantheon-platform/`, then LangSmith |
-| 2. Build and run: LLM judge | LangSmith |
-| 2. Build and run: offline evaluator | `rbc-agents/` |
-| 3. Review | LangSmith |
-| 4. Align the judge | LangSmith |
-| 5. Propose your evaluator | `pantheon-platform/`, then GitHub |
-| Exercise for session 3 | Pull requests in the agent repository on GitHub, then `pantheon-platform/` to score them |
 
 ## Agenda
 

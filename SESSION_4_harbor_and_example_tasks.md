@@ -2,7 +2,9 @@
 
 Week 2, Monday. LangChain presents, and RBC follows along.
 
-In production, some agents do work that a score on the answer can't check, such as an agent that changes code. For those, we test what the agent leaves behind. This week is about that kind of evaluation, with Harbor.
+Week 2 covers a second kind of evaluation. An agent that changes files or code can't be graded on its answer alone, so we test what it leaves behind, with Harbor.
+
+LangChain runs each step in this session, and you follow along. Everything in the terminal this week happens in `rbc-agents/`. A Harbor task tests one agent, so the agent's team owns the tasks and keeps them next to the agent.
 
 ## Goals
 
@@ -15,17 +17,6 @@ In production, some agents do work that a score on the answer can't check, such 
 ## Prepare
 
 `git pull` in this folder, in `rbc-agents/` and in `pantheon-platform/`. The agent repository's `main` changed on Friday.
-
-## Where we work
-
-LangChain runs each step in this session, and you follow along. Everything in the terminal this week happens in `rbc-agents/`. A Harbor task tests one agent, so the agent's team owns the tasks and keeps them next to the agent.
-
-| Part | Where |
-|---|---|
-| 1. Harbor | `rbc-agents/harbor/` |
-| 2. A worked example | `rbc-agents/`, then LangSmith |
-| 3. The coding agent | `rbc-agents/src/creditlib_maintainer/` and `rbc-agents/harbor/tasks/maintenance/`, then LangSmith |
-| Exercise for session 5 | `rbc-agents/data/borrowers.json` |
 
 ## Agenda
 

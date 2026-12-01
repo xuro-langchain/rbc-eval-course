@@ -2,7 +2,11 @@
 
 Week 1, Friday. LangChain presents the reference evaluators and the candidates' scores, and then how to productionize the flow.
 
-In production, an evaluation matters when it decides something. This session follows one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
+Today the platform team makes this week's checks a requirement. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
+
+LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork, so that the shared repositories stay as they are.
+
+Much of the session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators and the policy are defined there, and the agent's repository only calls them.
 
 ## Goals
 
@@ -14,20 +18,6 @@ In production, an evaluation matters when it decides something. This session fol
 ## Prepare
 
 Your recommendation from the exercise for session 3: which of the three pull requests you would merge, and the scores behind it.
-
-## Where we work
-
-LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork, so that the shared repositories stay as they are.
-
-Much of the session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators and the policy are defined there, and the agent's repository only calls them.
-
-| Part | Where |
-|---|---|
-| 1. The reference evaluators | `pantheon-platform/`, where the platform team keeps them, and LangSmith |
-| 2. Reading the scores | LangSmith |
-| 3. The candidate improvements | The pull requests in the agent repository on GitHub, and LangSmith |
-| 4. CI/CD | `pantheon-platform/` for the policy and the gate. `rbc-agents/` for the one workflow line that calls the gate |
-| 5. Enterprise readiness | LangSmith, and `pantheon-platform/terraform/` |
 
 ## Agenda
 

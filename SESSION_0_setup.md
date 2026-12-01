@@ -19,19 +19,6 @@ You clone the two code repositories into this one, so that the three folders are
 
 LangChain has already set up the workspace and deployed the agent. No Docker or model key is needed, because CI runs the agent on each pull request.
 
-## Where we work
-
-| Step | Where |
-|---|---|
-| 1. Accept the invitations | Email and browser |
-| 2. Install git and uv | Terminal |
-| 3. Get the code | Terminal: `rbc-eval-course/` |
-| 4. Install and run the tests | Terminal: `rbc-agents/` |
-| 5. Connect to LangSmith | LangSmith, then `rbc-agents/` |
-| 6. Check your setup | Terminal: `rbc-agents/` |
-| 7. Open the agent in LangSmith | LangSmith |
-| 8. Use the workspace's model key | LangSmith |
-
 ## Step 1. Accept the invitations
 
 LangChain sends you four invitations by email:

@@ -2,7 +2,9 @@
 
 Week 2, Wednesday. RBC brings task ideas. We write some of them together, run them in CI, and tune them.
 
-In production, the team that owns an agent writes the tasks that test it, and those tasks need checking as much as the agent does. This session follows a task from an idea to a pull request with results that we can explain.
+Today RBC plays the team that owns the agent and writes tasks for it. We take a task from an idea to a pull request, and we check each task before we rely on its result.
+
+Everything in the terminal happens in `rbc-agents/`, because the agent's team owns its Harbor tasks. We don't use the platform repository in this session. It comes back on Friday, when the platform team makes the suite a required check.
 
 ## Goals
 
@@ -14,18 +16,6 @@ In production, the team that owns an agent writes the tasks that test it, and th
 
 - Your proposed Harbor tasks, from the exercise for session 5
 - `git pull` in this folder and in `rbc-agents/`
-
-## Where we work
-
-Everything in the terminal happens in `rbc-agents/`, because the agent's team owns its Harbor tasks. We don't use the platform repository in this session. It comes back on Friday, when the platform team makes the suite a required check.
-
-| Part | Where |
-|---|---|
-| 1. Ideas | Discussion, and `rbc-agents/data/borrowers.json` |
-| 2. Write and run | `rbc-agents/harbor/tasks/<your-name>/`, and a pull request in the agent repository on GitHub |
-| 3. Tune | LangSmith, and `rbc-agents/harbor/tasks/<your-name>/` |
-| 4. Your pull request | Your pull request on GitHub |
-| Exercise for session 6 | Pull requests in the agent repository on GitHub, and LangSmith |
 
 ## Agenda
 
