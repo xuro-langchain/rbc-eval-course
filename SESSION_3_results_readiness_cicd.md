@@ -2,6 +2,8 @@
 
 Week 1, Friday. LangChain presents the reference evaluators and the candidates' scores, and then how to productionize the flow.
 
+In production, an evaluation matters when it decides something. This session follows one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
+
 ## Goals
 
 - Compare your evaluators with the reference evaluators, and read their scores

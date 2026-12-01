@@ -2,6 +2,8 @@
 
 Week 1, Wednesday. RBC brings evaluator ideas. We build them together, run them on Staging traffic, review what they score, and align one LLM judge.
 
+In production, the people who know the business rules are the ones who can say what a good memo is. This session follows the path that their idea takes: it becomes an evaluator, a person checks its verdicts, and the platform team reviews it before it applies to the agent.
+
 ## Goals
 
 - Turn an idea into an evaluator that runs on real Staging traffic

@@ -4,6 +4,8 @@ Setup only needs to be run once, and takes about 20 minutes. Each step ends with
 
 ## Overview
 
+The series is set up like a bank that runs agents in production. One team owns an agent, and a platform team decides which evaluations each agent has to pass before a change reaches production. LangSmith holds the traces and the scores that both teams work from.
+
 The series uses four shared resources:
 
 | Resource | What it is |
@@ -75,7 +77,7 @@ git clone https://github.com/xuro-langchain/rbc-agents.git
 git clone https://github.com/xuro-langchain/rbc-pantheon-platform.git pantheon-platform
 ```
 
-The commands in the session pages are written for this layout. Git treats the three as separate repositories: a commit in `rbc-agents/` goes to the agent repository, and this repository ignores both folders.
+The commands in the session pages are written for this layout.
 
 **You should see:** `ls` prints `examples`, `pantheon-platform` and `rbc-agents`, next to the session pages.
 

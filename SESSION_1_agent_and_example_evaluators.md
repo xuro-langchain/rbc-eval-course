@@ -2,6 +2,8 @@
 
 Week 1, Monday. LangChain presents, and RBC follows along.
 
+In production, the team that owns an agent has to show that the agent works before a change ships. This session is the starting point for that: the agent, the evaluations that it has today, and the kinds of evaluator that we can add.
+
 ## Goals
 
 - Read a trace of the credit memo agent
@@ -103,7 +105,7 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 **You should see** a line such as `fiscal_year_matches: 48 of 48 runs`, and a new score column on the experiment in LangSmith.
 
-**LLM judge: `concise_rationale`.** This one is online. LangChain creates the judge in the session, because it needs the workspace's model key.
+**LLM judge: `concise_rationale`.** This one is online. LangChain creates the judge in the session.
 
 1. In the **Online Evaluators** tab of the agent's Staging environment, add an LLM-as-a-judge evaluator. Name it `concise_rationale_<your-name>`.
 2. Paste this prompt:
@@ -176,7 +178,7 @@ Read the credit policy, [`rbc-agents/data/credit_policy.md`](https://github.com/
 
 - The agent takes four steps: borrower file, ratios in a sandbox, policy search, memo.
 - An evaluator can read the memo alone, the memo and a reference, or the trajectory. It can be code or an LLM judge.
-- `pantheon-platform/try_evaluator.py` runs a code evaluator on real Staging runs and writes nothing to LangSmith. `examples/try_locally.py` does the same for a judge prompt and a trajectory evaluator.
+- The agent's team owns the agent. The platform team owns the evaluations that the agent has to pass, which is why the evaluators are in `pantheon-platform/`.
 
 Next: [Session 2 · Evaluator workshop](SESSION_2_evaluator_workshop.md)
 
