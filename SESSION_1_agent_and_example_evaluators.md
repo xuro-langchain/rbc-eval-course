@@ -169,12 +169,9 @@ The example is `tool_results`. It is online, and it scores a whole thread where 
 
 ### 4. What is not evaluated yet
 
-LangChain opens one memo from the current version that reads well and has a wrong number in it. The required checks passed it. We use it to find two gaps:
+We look at examples of errors that our evaluators missed, and we discuss why they missed them.
 
-- The check that noticed the wrong number compares the memo with a reference memo. Production has no reference memos, so nothing checks the numbers on real traffic.
-- No check reads the rationale, which is where the memo went wrong.
-
-The exercise for session 2 starts from these two gaps.
+The exercise for session 2 is to propose evaluators that close these gaps.
 
 ## Exercise for session 2
 
