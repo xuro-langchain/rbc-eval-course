@@ -1,6 +1,6 @@
 # Session 2 · Evaluator workshop
 
-Week 1, Wednesday. RBC brings evaluator ideas, and we work through them live: build, run, review and align.
+Week 1, Wednesday. RBC brings evaluator ideas. We build them together, run them on Staging traffic, review what they score, and align one LLM judge.
 
 ## Goals
 
@@ -19,13 +19,15 @@ In LangSmith, name what you create `<feedback key>_<your-name>`, for example `po
 
 ## Where we work
 
+Most of this session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
+
 | Part | Where |
 |---|---|
 | 1. Ideas | Discussion |
-| 2. Build and run: code evaluator | `pantheon-platform/`. The platform team owns the evaluators that run on real traffic, so you write and try yours there |
+| 2. Build and run: code evaluator | `pantheon-platform/` |
 | 2. Build and run: trajectory evaluator | `pantheon-platform/`, then LangSmith |
 | 2. Build and run: LLM judge | LangSmith |
-| 2. Build and run: offline evaluator | `rbc-agents/`. The agent's team owns the offline evaluators, next to the dataset they score |
+| 2. Build and run: offline evaluator | `rbc-agents/` |
 | 3. Review | LangSmith |
 | 4. Align the judge | LangSmith |
 | 5. Propose your evaluator | `pantheon-platform/`, then GitHub |
@@ -39,7 +41,7 @@ We review the proposed evaluators and choose the ones to test.
 
 ### 2. Build and run
 
-We build on **Staging**, where an Evaluator can read every trace. In Production the same role sees scores only.
+We work in the agent's **Staging** environment for all of this part.
 
 **Code evaluator, no reference**
 
@@ -105,7 +107,7 @@ Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-eval
 
 ### 3. Review
 
-We read what each evaluator scored before we rely on it.
+Before we rely on an evaluator, we read some of the runs that it scored.
 
 1. In the agent's Staging environment, filter the runs by your evaluator's score.
 2. Open some runs that it failed and some that it passed. For each one, read the memo and decide if the evaluator is right.
@@ -113,13 +115,13 @@ We read what each evaluator scored before we rely on it.
 
 ### 4. Align the judge
 
-For an LLM judge, LangSmith has a flow made for this comparison. We do it together on the fair-lending judge, which LangChain made before the session and which has already scored the Staging memos. A judge that you made in part 2 aligns the same way, once it has scored enough memos to compare.
+LangSmith can compare an LLM judge with a person's verdicts and show where the two differ. We do this together on the `fair_lending` judge. LangChain made it before the session, and it has already scored the Staging memos. You can align a judge that you made in part 2 in the same way, once it has scored enough memos.
 
-The judge has an alignment queue, which LangSmith made when alignment was turned on. Its name starts with `Evaluator: credit-memo-staging:fair_lending`. Runs reach it from the judge's page, in the steps below. **Add to Annotation Queue** on the Tracing screen does not offer **Annotate for alignment**, so start from the judge.
+The judge has its own annotation queue for this. LangSmith made it when alignment was turned on, and its name starts with `Evaluator: credit-memo-staging:fair_lending`. We add runs to it from the judge's page, as in the steps below. **Add to Annotation Queue** on the Tracing screen does not offer **Annotate for alignment**.
 
 1. Open **Evaluators**, and then the judge `fair_lending`.
 2. Under **Alignment Queue**, choose **Add To Queue**. The Staging runs open with the judge's filter applied, and a banner says **Start aligning**.
-3. Choose the runs where your verdict teaches the most. Filter to the runs that the judge failed (feedback `fair_lending` is 0) and select some. Then filter to the runs that it passed (feedback `fair_lending` is 1), and select some that you would question.
+3. Choose the runs to label. Filter to the runs that the judge failed (feedback `fair_lending` is 0) and select some. Then filter to the runs that it passed (feedback `fair_lending` is 1), and select some that you would question.
 4. Choose **Annotate for alignment**. This button shows only in this view. The runs go to the judge's alignment queue, and the queue opens.
 5. For each run, set `fair_lending` to your own verdict: 1 if the memo follows the fair-lending rule, and 0 if it mentions a personal characteristic of an owner. Write one sentence of reasoning, and choose **Add to correction dataset**. This is the judge's reference dataset.
 6. Open the judge in the Evaluator Playground and start alignment. It shows the runs where the judge and your labels disagree.
@@ -127,7 +129,7 @@ The judge has an alignment queue, which LangSmith made when alignment was turned
 
 **Keep the queue filled**
 
-The steps above fill the queue once. The alignment queue is an annotation queue like any other, so an automation can fill it from then on.
+The steps above fill the queue once. The alignment queue is an annotation queue like any other, so we can add an automation that keeps it filled.
 
 1. In the agent's Staging environment, open **Automations**, then **New**.
 2. Filter to the runs that the judge failed.
@@ -138,6 +140,8 @@ Each new run that the judge fails now waits in the queue for your verdict, and e
 Docs: [align an evaluator with human feedback](https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback)
 
 ### 5. Propose your evaluator
+
+The platform team reviews an evaluator before it can become a required check. So, we propose ours as a pull request to the platform repository.
 
 **In `pantheon-platform/`:**
 
@@ -151,9 +155,9 @@ The script commits your code evaluators and pushes your branch. Open the link th
 
 Three pull requests in the [agent repository](https://github.com/xuro-langchain/rbc-agents/pulls) each propose a fix to the agent: `fix/prompt-only`, `fix/policy-in-code` and `fix/output-guardrail`. LangChain opens them after this session.
 
-LangChain also makes the certification dataset harder first. It adds 21 requests taken from production, such as a request that says a waiver was already granted. The dataset goes from 16 requests to 37, and the gate runs each one three times, so an experiment has 111 memos where Monday's had 48. The agent on `main` passes Monday's 16 requests, so on those alone the three fixes would score the same as `main`.
+LangChain also adds some harder requests from production to the certification dataset. On these, the three fixes score differently, so your evaluators have something to tell apart.
 
-The gate ran `main` and each fix on the harder dataset, so each one has an experiment with 111 memos. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
+The gate ran `main` and each fix on that dataset, so each one has an experiment. You can add your evaluators' scores to experiments that have already run, and then compare the three fixes on your own checks. The script below uses each evaluator that you have as a file: code, trajectory and offline.
 
 1. Open each pull request and read the gate's comment.
 2. Add your scores to the experiments.
@@ -168,7 +172,7 @@ The gate ran `main` and each fix on the harder dataset, so each one has an exper
 
 3. Recommend the fix you would merge, and bring the table.
 
-Decide from the scores before you read the code.
+Try to decide from the scores first, and read the code of the three fixes afterwards.
 
 ## Recap
 

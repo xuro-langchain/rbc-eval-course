@@ -10,7 +10,7 @@ The series uses four shared resources:
 |---|---|
 | This repository, `rbc-eval-course/` | The course: the outline, a page for each session, and the worked examples |
 | The agent repository, [`rbc-agents/`](https://github.com/xuro-langchain/rbc-agents) | The two agents we evaluate: the credit memo agent and the coding agent |
-| The platform repository, [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The checks an agent has to pass before production |
+| The platform repository, [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The platform team's repository. It defines the evaluations that each agent has to pass before production, so the evaluators are there |
 | One [LangSmith](https://smith.langchain.com) workspace | The agents' traces and scores |
 
 You clone the two code repositories into this one, so that the three folders are in one place. The [README](README.md#the-three-folders) says when we work in each.

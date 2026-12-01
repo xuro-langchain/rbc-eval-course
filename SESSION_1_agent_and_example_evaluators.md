@@ -26,11 +26,11 @@ Finish [Session 0 · Setup](SESSION_0_setup.md). `scripts/check_setup.py` should
 
 ### 1. The agent
 
-We read one Staging trace from top to bottom: the borrower's file, the Python that computes three ratios in a sandbox, the search of the credit policy, and the memo.
+We read one Staging trace from top to bottom. The agent loads the borrower's file, computes three ratios with Python in a sandbox, searches the credit policy, and writes the memo.
 
-To follow along: **Tracing**, then **Credit Memo Agent**, switch to **Staging**, open a trace.
+To follow along, open **Tracing**, then **Credit Memo Agent**, switch to **Staging**, and open a trace.
 
-To send your own request to the agent in Staging, use [`examples/ask_agent.py`](examples/ask_agent.py). With a message, it sends that one request. With none, it starts a conversation in the terminal. The request becomes a thread in Staging, so the online evaluators score it.
+To send your own request to the agent in Staging, use [`examples/ask_agent.py`](examples/ask_agent.py). If you give it a message, it sends that one request. If you give it none, it starts a conversation in the terminal. The request becomes a thread in Staging, so the online evaluators score it.
 
 **In `rbc-agents/`:**
 
@@ -46,7 +46,7 @@ Background: [what the agent does](https://github.com/xuro-langchain/rbc-agents/b
 
 The agent has a certification dataset of 16 requests with reference memos. We compare two experiments on it: an early prototype and the current version.
 
-To follow along: **Datasets & Experiments**, then `credit-memo-certification`.
+To follow along, open **Datasets & Experiments**, and then `credit-memo-certification`.
 
 ### 3. Four worked examples
 
@@ -159,7 +159,7 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 ### 4. What is not evaluated yet
 
-We look at what today's required checks cover, and at two scores that nothing requires.
+Last, we look at what today's required checks cover. We also look at two scores that the agent has and that no check requires.
 
 ## Exercise for session 2
 
@@ -182,7 +182,7 @@ Next: [Session 2 · Evaluator workshop](SESSION_2_evaluator_workshop.md)
 
 ## Appendix: the examples from a terminal
 
-Each command tries an example on the Staging runs that are there already, and creates nothing in LangSmith.
+Each command tries an example on the Staging runs that are there already, and creates nothing in LangSmith. `try_evaluator.py` is in `pantheon-platform/` because the platform team owns the evaluators that run on an agent's traffic.
 
 | Example | Folder | Command |
 |---|---|---|

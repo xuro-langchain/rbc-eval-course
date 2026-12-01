@@ -15,7 +15,9 @@ Your recommendation from the exercise for session 3: which of the three pull req
 
 ## Where we work
 
-LangChain presents this session, and you follow along by reading.
+LangChain presents this session and runs each step. You follow along in LangSmith and on GitHub, and there is nothing for you to run. If you would like to try a change yourself afterwards, make it in your own fork, so that the shared repositories stay as they are.
+
+Much of the session is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators and the policy are defined there, and the agent's repository only calls them.
 
 | Part | Where |
 |---|---|
@@ -29,32 +31,38 @@ LangChain presents this session, and you follow along by reading.
 
 ### 1. The reference evaluators
 
-LangChain shows the evaluators that the platform team wrote for this agent, one of each kind. We compare each with what we built on Wednesday: what it checks, and where the two disagree.
+On Wednesday, we built our own evaluators. The platform team has also written evaluators for this agent, one of each kind, and we call those the reference evaluators.
+
+LangChain opens each one next to what we built. We look at what each one checks, and at a memo where the two give different answers.
 
 ### 2. Reading the scores
 
-We read the reference evaluators' scores on the current version of the agent: what each score means, which runs fail, and why. The experiment has 111 memos: the 37 requests of the certification dataset, which now include the 21 harder ones from production, each run three times.
+Now, we look at how the current version of the agent scores on the reference evaluators. For each score, we open a memo that failed and read why it failed.
+
+The experiment includes the harder requests that LangChain added to the dataset after session 2.
 
 ### 3. The candidate improvements
 
-RBC says which pull request it would merge, and why. We then look at how the three score on the reference evaluators, and merge one.
+This is where the exercise for session 3 comes in. RBC says which of the three pull requests it would merge, and why.
+
+Then LangChain shows how the three score on the reference evaluators, and merges one of them.
 
 ### 4. CI/CD
 
-How the evaluations decide what merges.
+So far, we ran the evaluators by hand. Here, we look at how the same evaluations run on each change and decide what can merge.
 
-- The platform team adds the reference evaluators to the policy. We read the change in [`pantheon-platform/policy/policy.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/policy/policy.yaml) and [`pantheon-platform/agents/credit-memo.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/agents/credit-memo.yaml).
-- The gate runs on every pull request, from one line in [`rbc-agents/.github/workflows/certify.yml`](https://github.com/xuro-langchain/rbc-agents/blob/main/.github/workflows/certify.yml). We read its comment on each of the three pull requests.
-- A change that can't affect the agent, such as a docs edit, reuses the last result.
+- The platform team adds the reference evaluators to its policy. We read the change in [`pantheon-platform/policy/policy.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/policy/policy.yaml) and [`pantheon-platform/agents/credit-memo.yaml`](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/agents/credit-memo.yaml).
+- The agent's repository does not contain the gate. Its CI calls the platform's gate from one line in [`rbc-agents/.github/workflows/certify.yml`](https://github.com/xuro-langchain/rbc-agents/blob/main/.github/workflows/certify.yml), so the gate runs on every pull request, under the platform's current policy. We read its comment on each of the three pull requests.
+- When a change can't affect the agent, such as a docs edit, the gate reuses the last result.
 - After the merge, `main` deploys to Staging.
 
 ### 5. Enterprise readiness
 
-Who can see and do what, now that scores are in.
+The scores now decide what reaches production. So, the last part is about who can see and do what.
 
-- An Evaluator reads every trace in Staging. In Production, the same role sees runs and scores, with inputs and outputs hidden. Try it: switch the environment to **Production** and open a trace.
-- Roles and access policies are code, in [`pantheon-platform/terraform/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/terraform). [Who sees what](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#who-sees-what) has the table.
-- A tier 1 agent needs a person's approval before Production. A Release Approver approves the certified version in the agent registry app, and CI deploys it.
+- An Evaluator can read every trace in Staging. In Production, the same role sees the runs and their scores, and the inputs and outputs are hidden. You can try this: switch the environment to **Production** and open a trace.
+- The roles and the access policies are code, in [`pantheon-platform/terraform/`](https://github.com/xuro-langchain/rbc-pantheon-platform/tree/main/terraform). [Who sees what](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/README.md#who-sees-what) has the table.
+- The credit memo agent is tier 1, so a person has to approve a certified version before it goes to Production. A Release Approver approves it in the agent registry app, and CI then deploys it.
 - A Compliance Reviewer can open the production memos that were sampled for review, and no other production trace.
 - Each required check has an alert on its production score.
 
