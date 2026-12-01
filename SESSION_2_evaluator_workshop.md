@@ -29,15 +29,18 @@ We go through the evaluators that RBC proposed in the exercise for session 2. Fo
 
 ### 2. Build and run
 
-We choose the simplest kind of evaluator that can express the rule. Code costs nothing to run and gives the same answer each time, but it can only check what we can write as a rule. A judge can read a rationale, but each run costs a model call, and the judge makes mistakes of its own. A trajectory evaluator sees what the agent did, which the memo does not show.
+We pick the simplest kind that can express the rule:
 
-When we first run an evaluator on Staging, we look at how many runs it fails. If it fails none, either the agent has no problem there or the check is too loose, and reading a few passed runs tells us which. If it fails most of them, the rule is probably stricter than what the bank accepts.
+- Code: a rule that we can write exactly. It costs nothing to run.
+- LLM judge: a rule that takes reading. Each run costs a model call.
+- Trajectory: a question about what the agent did.
+- Offline: a comparison with a reference memo.
+
+After the first run on Staging, we look at how many runs fail. If none fail, the check may be too loose. If most fail, it may be too strict.
 
 We work in the agent's **Staging** environment for all of this part.
 
 **Code evaluator, no reference**
-
-We start with code, because it is the cheapest check to run and the easiest to trust. It fits a rule that can be written exactly.
 
 1. Choose a feedback key, such as `declines_when_required`, and start your evaluator from the template.
 
@@ -57,8 +60,6 @@ We start with code, because it is the cheapest check to run and the easiest to t
 
 **LLM judge**
 
-We use a judge for a rule that takes reading, such as how a rationale argues for its decision.
-
 1. In LangSmith: **Tracing**, then **Credit Memo Agent**, switch to **Staging**.
 2. Open the **Online Evaluators** tab and add an LLM-as-a-judge evaluator.
 3. Write a prompt that describes a pass and a fail, and map the memo into it. [`examples/concise_rationale.md`](examples/concise_rationale.md) is a working example.
@@ -68,7 +69,7 @@ Docs: [LLM-as-a-judge evaluators](https://docs.langchain.com/langsmith/online-ev
 
 **Trajectory evaluator**
 
-A trajectory evaluator reads what the agent did, which is each tool that it called and what came back. Two versions of an agent can write the same memo and still differ in what they did, so this kind can tell them apart where the others can't.
+A trajectory evaluator reads each tool that the agent called and what came back. It can tell apart two versions of an agent that write the same memo.
 
 1. Open a Staging thread and choose something to measure in its trajectory. Then choose a feedback key, such as `policy_searches`, and start your evaluator from the template.
 
@@ -88,7 +89,7 @@ Docs: [evaluate threads](https://docs.langchain.com/langsmith/advanced-code-eval
 
 **Offline evaluator, with a reference**
 
-When a dataset has a reference memo for each request, we can check the memo against it. This kind belongs to the agent's team, and it scores experiments.
+This kind belongs to the agent's team, and it scores experiments.
 
 1. Choose a feedback key, and start your evaluator from the template.
 

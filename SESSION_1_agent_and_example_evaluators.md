@@ -95,7 +95,11 @@ The example is `ratios_in_range`, and it is online. We use a code evaluator when
 
 #### Code evaluator, with a reference
 
-The example is `fiscal_year_matches`, and it is offline. We compare with a reference when the right answer is known for each request. That is true only on a dataset, so this kind scores an experiment, and there is no question to send. The example scores an experiment that already exists, and no agent runs. The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
+The example is `fiscal_year_matches`, and it is offline.
+
+- We compare with a reference when the right answer is known for each request. That is true only on a dataset, so this kind scores an experiment, and there is no question to send.
+- The example scores an experiment that already exists, and no agent runs.
+- The experiment's name is in LangSmith, under **Datasets & Experiments**, then `credit-memo-certification`.
 
 **In `rbc-agents/`:**
 
