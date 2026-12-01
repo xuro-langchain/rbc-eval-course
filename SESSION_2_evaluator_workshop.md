@@ -25,9 +25,7 @@ In LangSmith, name what you create `<feedback key>_<your-name>`, for example `po
 
 ### 1. Ideas
 
-We go through the evaluators that RBC proposed in the exercise for session 2. For each one, we look at which rule in the credit policy it checks. Then we ask two questions: could it pass a bad memo, and could it fail a good one?
-
-From these, we choose the ones to build.
+We go through the evaluators that RBC proposed in the exercise for session 2. For each one, we look at which rule in the credit policy it checks, and then we choose the ones to build.
 
 ### 2. Build and run
 
