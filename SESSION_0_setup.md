@@ -115,14 +115,11 @@ Both go in a file named `.env`.
 cp .env.example .env
 ```
 
-Open `rbc-agents/.env` and fill in the first two settings. Then add one line at the end, with your first name in lower case as one word. The scripts in the sessions put this name on the branches and files they create for you, so that your work stays apart from everyone else's. Every other line stays as it is, including the empty `ANTHROPIC_API_KEY`.
+Open `rbc-agents/.env` and fill in three settings: the first two, and `YOUR_NAME`. For `YOUR_NAME`, write your first name in lower case as one word. The scripts in the sessions put this name on the branches and files they create for you.
 
 ```bash
 LANGSMITH_API_KEY=<the key that you copied>
 LANGSMITH_WORKSPACE_ID=<the workspace ID>
-```
-
-```bash
 YOUR_NAME=<your first name>
 ```
 
@@ -154,6 +151,7 @@ uv run python scripts/check_setup.py
 Checking your setup for the evals series
 
   ok     .env has your LangSmith API key and the workspace ID
+  ok     .env has your name: priya
   ok     Your key reaches the workspace and sees the `credit-memo` agent
   ok     You can read a Staging trace in full
   ok     In Production you see runs and scores, and the content is hidden. This is correct for an Evaluator
@@ -192,7 +190,8 @@ Next: [Session 1](SESSION_1_agent_and_example_evaluators.md).
 | A repository link shows a 404 page | You haven't accepted the GitHub invitation, or you are signed in to GitHub with a different account. Open the invitation link in step 1 |
 | `uv: command not found` after you installed it | Open a new terminal window |
 | `uv run pytest -q` reports a failure | Run `git status` in `rbc-agents/`. If you changed a file, undo the change. If you didn't, tell LangChain and include the output |
-| `check_setup.py` says there is no `.env` file | Run `cp .env.example .env` in `rbc-agents/`, and fill in the first two settings (step 5) |
+| `check_setup.py` says there is no `.env` file | Run `cp .env.example .env` in `rbc-agents/`, and fill in the settings (step 5) |
+| `check_setup.py` says `YOUR_NAME` is empty | Add your first name after `YOUR_NAME=` in `rbc-agents/.env` (step 5), and copy the file to `pantheon-platform/` again |
 | `check_setup.py` says your key can't see the agent | Check that the workspace ID in `.env` is the one for the series, with no spaces or quotes. Then check that you joined the workspace in step 1. If both are right, you may not have a role yet, so ask LangChain |
 | `check_setup.py` says that Staging content is hidden | Your role is not Evaluator yet. Ask LangChain to check it |
 | LangSmith opens a different workspace | Select the workspace name in the top left corner and switch to the workspace for the series |
