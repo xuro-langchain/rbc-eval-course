@@ -1,6 +1,6 @@
 # Session 3 · Results, enterprise readiness and CI/CD
 
-Week 1, Friday. RBC shows what it built in this week's exercise. LangChain then presents the reference evaluators and the candidates' scores, and how to productionize the flow.
+Week 1, Friday. RBC shows the evaluators it has set up on its own agents, and how the agents' performance is tracking, and LangChain answers questions. LangChain then presents the reference evaluators and the candidates' scores, and how to productionize the flow.
 
 Today our fictional platform team takes the checks from the previous sessions and makes them a requirement. This is how a compliance flow can look in production. We follow one change to the agent from a pull request to Production: the evaluations run on it, the result decides if it can merge, and a person approves the release.
 
@@ -10,8 +10,8 @@ Much of the session is in `pantheon-platform/`. The platform team decides which 
 
 ## Goals
 
-- Show the evaluators you built, and the fix you would merge
-- Compare your evaluators with the reference evaluators, and read their scores
+- Show the evaluators you have set up on your own agents, and get answers to your questions
+- See the reference evaluators for the demo agent, and read their scores
 - See how the three candidate improvements score, and which one merges
 - See how the evaluations run in CI and decide what merges
 - Know who can see what in production, and how a release is approved
@@ -19,17 +19,17 @@ Much of the session is in `pantheon-platform/`. The platform team decides which 
 
 ## Prepare
 
-Your work from the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md): the evaluators you built, and which of the three pull requests you would merge, with the scores behind it. [What to show on Friday](EXERCISE_WEEK_1_evaluators.md#what-to-show-on-friday) lists what a demo covers.
+A demo of the evaluators that you have set up on your own agents, and how the scores are tracking. If you did the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md) instead, bring that: [What to show on Friday](EXERCISE_WEEK_1_evaluators.md#what-to-show-on-friday) lists what a demo covers.
 
 ## Agenda
 
 ### RBC's demo
 
-RBC shows its work from the exercise: an evaluator it built and what it scored, what changed after review or alignment, and the fix it would merge. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
+RBC shows the evaluators it has set up on its own agents: which agents have them, what each one checks, and how the scores are tracking. LangChain answers questions. If RBC did the week 1 exercise instead, it shows that. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
 
 ### 1. The reference evaluators
 
-For our demo, we prebuilt some evaluators that our fictional platform team uses for agent certification. We call them the reference evaluators. LangChain shows them, and we compare them with the evaluators that RBC built in the exercise.
+For our demo, we prebuilt some evaluators that our fictional platform team uses for agent certification. We call them the reference evaluators. LangChain shows them, and we compare them with the evaluators that RBC has set up.
 
 ### 2. Reading the scores
 

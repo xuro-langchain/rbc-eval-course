@@ -1,6 +1,6 @@
 # Session 4 · Harbor and example tasks
 
-Week 2, Monday. LangChain presents and RBC follows along. At the end, LangChain goes through this week's exercise.
+Week 2, Monday. LangChain presents and RBC follows along. At the end, LangChain goes through what RBC shows on Friday, and the backup exercise.
 
 Week 2 covers a second kind of evaluation. An agent that changes files or code can't be graded on its answer alone, so we test what it leaves behind, with Harbor.
 
@@ -12,7 +12,7 @@ LangChain runs each step in this session, and you follow along. Everything in th
 - See one task written and run from start to finish
 - Know why a coding agent needs this kind of evaluation
 - Know what `creditlib-maintainer` does, and read one trial of its suite
-- Know what this week's exercise asks for, and how to start it
+- Know what to show on Friday, and what the backup exercise asks for
 
 ## Prepare
 
@@ -73,16 +73,22 @@ harbor/run.sh maintenance
 
 **The agent in LangSmith.** The agent is registered as a Coding agent. Its page lists a thread for each issue it worked on, with the cost of the thread and the pull request it produced.
 
-## This week's exercise
+## For Friday
 
-[Week 2 exercise · Write Harbor tasks and choose an improvement](EXERCISE_WEEK_2_harbor_tasks.md) has the steps. LangChain goes through it at the end of this session. In short:
+On Friday, in session 6, RBC shows the evaluations it has set up on its own agents, and how the agents' performance is tracking. LangChain answers questions. A good demo covers:
+
+- Which agents have evaluators, and what each evaluator checks
+- How the scores are tracking, and one run that an evaluator failed
+- What was hard or unclear
+
+The backup is the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md), on the demo agents. LangChain goes through it at the end of this session. In short:
 
 1. Propose Harbor tasks for the credit memo agent, for borrowers that the starter suite does not cover.
 2. Write the tasks, open a pull request, and read what CI says.
 3. Tune each task, so that a failure is the agent's and not the task's.
 4. Compare three candidate improvements to the coding agent, and recommend one.
 
-RBC works on the exercise during the week, and shows the result on Friday in session 6. Wednesday's session is with the LangSmith product team, so send LangChain your questions about the exercise as they come up.
+Wednesday's session is with the LangSmith product team, so send LangChain your questions as they come up.
 
 ## Recap
 
@@ -92,4 +98,4 @@ RBC works on the exercise during the week, and shows the result on Friday in ses
 - A coding agent is graded on the code it leaves, with tests it never saw.
 - The gate certifies the coding agent from the checks of its Harbor suite.
 
-Next: the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md), then [Session 6 · Results, automations and Engine](SESSION_6_results_automations_engine.md) on Friday
+Next: your own evaluations, or the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md), then [Session 6 · Results, automations and Engine](SESSION_6_results_automations_engine.md) on Friday

@@ -1,10 +1,10 @@
 # Week 2 exercise · Write Harbor tasks and choose an improvement
 
-LangChain gives this exercise on Monday, in session 4. RBC works on it during the week and shows the result on Friday, in session 6.
+On Friday, RBC shows the evaluations it has set up on its own agents, and how the agents' performance is tracking, and LangChain answers questions. This exercise is the backup: do it if you have nothing of your own to show, or if you want practice on the demo agents. LangChain goes through it on Monday, in session 4.
 
 In this exercise RBC plays the team that owns the agent and writes tasks for it. You take a task from an idea to a pull request, and you check each task before you rely on its result. Then you choose between three improvements to the coding agent.
 
-You don't have to finish every part. Bring what you have on Friday, and send LangChain your questions during the week.
+You don't have to finish every part. Send LangChain your questions during the week.
 
 Everything in the terminal happens in `rbc-agents/`, because the agent's team owns its Harbor tasks. The platform repository is not part of this exercise. It comes back on Friday, when the platform team makes the suite a required check.
 
@@ -92,7 +92,7 @@ Write a Harbor task for the coding agent:
 
 ## What to show on Friday
 
-Session 6 starts with RBC's demo of this exercise. A good demo covers:
+If you show this exercise in session 6, a good demo covers:
 
 - One task that you wrote: the borrower, what a correct memo says, and what the agent did
 - A failure that you traced: whether the task or the agent was wrong, and how you could tell

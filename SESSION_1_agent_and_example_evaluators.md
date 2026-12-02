@@ -1,6 +1,6 @@
 # Session 1 · The agent and example evaluators
 
-Week 1, Monday. LangChain presents and RBC follows along. At the end, LangChain goes through this week's exercise.
+Week 1, Monday. LangChain presents and RBC follows along. At the end, LangChain goes through what RBC shows on Friday, and the backup exercise.
 
 In our demo, a fictional agent team owns the credit memo agent, and a fictional platform team owns the checks that it has to pass. This session covers the agent team's side. We look at the agent, the evaluations that it has today, and the kinds of evaluator that we can add.
 
@@ -8,7 +8,7 @@ In our demo, a fictional agent team owns the credit memo agent, and a fictional 
 
 - Read a trace of the credit memo agent
 - Know the four kinds of evaluator we use, with one worked example of each
-- Know what this week's exercise asks for, and how to start it
+- Know what to show on Friday, and what the backup exercise asks for
 
 ## Prepare
 
@@ -111,7 +111,7 @@ uv run --env-file .env python ../examples/fiscal_year_matches.py "<the experimen
 
 #### LLM judge
 
-The example is `concise_rationale`, and it is online. We use an LLM judge when the check needs judgement that code can't express, such as whether a rationale is short enough. A judge can be wrong, so in this week's exercise you check one against a person's verdicts. LangChain creates the judge in the session.
+The example is `concise_rationale`, and it is online. We use an LLM judge when the check needs judgement that code can't express, such as whether a rationale is short enough. A judge can be wrong, so in the backup exercise you check one against a person's verdicts. LangChain creates the judge in the session.
 
 1. In the **Online Evaluators** tab of the agent's Staging environment, select **+ Evaluator**, and then **LLM-as-a-Judge Evaluator**. Name it `concise_rationale_<your-name>`.
 2. In **Prompt Editor**, select **Mustache**. Then paste this prompt in place of the starter text:
@@ -172,18 +172,24 @@ The example is `tool_results`. It is online, and it scores a whole thread where 
 
 We look at examples of errors that our evaluators missed, and we discuss why they missed them.
 
-This week's exercise is to build evaluators that close these gaps.
+The backup exercise is to build evaluators that close these gaps.
 
-## This week's exercise
+## For Friday
 
-[Week 1 exercise · Build evaluators and choose a fix](EXERCISE_WEEK_1_evaluators.md) has the steps. LangChain goes through it at the end of this session. In short:
+On Friday, in session 3, RBC shows the evaluators it has set up on its own agents, and how the agents' performance is tracking. LangChain answers questions. A good demo covers:
+
+- Which agents have evaluators, and what each evaluator checks
+- How the scores are tracking, and one run that an evaluator failed
+- What was hard or unclear
+
+The backup is the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md), on the demo agents. LangChain goes through it at the end of this session. In short:
 
 1. Propose evaluators for the credit memo agent, from checks that matter in RBC's own credit work.
 2. Build them, run them on Staging traffic, and review what they score.
 3. Align the `fair_lending` judge with your own verdicts.
 4. Score three candidate fixes to the agent with your evaluators, and recommend one.
 
-RBC works on the exercise during the week, and shows the result on Friday in session 3. Wednesday's session is with the LangSmith product team, so send LangChain your questions about the exercise as they come up.
+Wednesday's session is with the LangSmith product team, so send LangChain your questions as they come up.
 
 ## Recap
 
@@ -191,7 +197,7 @@ RBC works on the exercise during the week, and shows the result on Friday in ses
 - An evaluator can read the memo alone, the memo and a reference, or the trajectory. It can be code or an LLM judge.
 - The agent's team owns the agent. The platform team owns the evaluations that the agent has to pass, which is why the evaluators are in `pantheon-platform/`.
 
-Next: the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md), then [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md) on Friday
+Next: your own evaluators, or the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md), then [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md) on Friday
 
 ## Appendix: the examples from a terminal
 

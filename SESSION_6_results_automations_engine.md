@@ -1,6 +1,6 @@
 # Session 6 · Results, automations and Engine
 
-Week 2, Friday. RBC shows what it built in this week's exercise. LangChain then presents the reference tasks and the candidates' scores, how Harbor tasks run in production, and how to automate evaluation improvements.
+Week 2, Friday. RBC shows the evaluations it has set up on its own agents and how performance is tracking, and LangChain answers questions. LangChain then presents the reference tasks and the candidates' scores, how Harbor tasks run in production, and how to automate evaluation improvements.
 
 Today our fictional platform team makes the Harbor suite a required check. Then we go through each part of the flow that runs with no person involved.
 
@@ -10,31 +10,31 @@ The new policy and each automation are in `pantheon-platform/`. The platform tea
 
 ## Goals
 
-- Show the Harbor tasks you wrote, and the improvement you would merge
-- Compare your Harbor tasks with the reference tasks, and read their results
+- Show the evaluations you have set up on your own agents, and get answers to your questions
+- See the reference Harbor tasks for the demo agents, and read their results
 - See how the candidate improvements for the coding agent score on tasks they were not tuned against
 - See how a Harbor suite becomes a required check
 - Know what runs without a person, and what Engine adds
 
 ## Prepare
 
-Your work from the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md): your tasks and what they showed, and which coding-agent pull request you would merge. [What to show on Friday](EXERCISE_WEEK_2_harbor_tasks.md#what-to-show-on-friday) lists what a demo covers.
+A demo of the evaluations that you have set up on your own agents, and how the scores are tracking. If you did the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md) instead, bring that: [What to show on Friday](EXERCISE_WEEK_2_harbor_tasks.md#what-to-show-on-friday) lists what a demo covers.
 
 ## Agenda
 
 ### RBC's demo
 
-RBC shows its work from the exercise: a task it wrote and what the agent did on it, a failure it traced, and the coding-agent pull request it would merge. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
+RBC shows the evaluations it has set up on its own agents, and how the scores are tracking. LangChain answers questions. If RBC did the week 2 exercise instead, it shows that. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
 
 ### 1. The reference tasks
 
-For our demo, we prebuilt some Harbor tasks that our fictional platform team uses for agent certification. We call them the reference tasks. LangChain shows them, and we compare them with the tasks that RBC wrote in the exercise.
+For our demo, we prebuilt some Harbor tasks that our fictional platform team uses for agent certification. We call them the reference tasks. LangChain shows them, and we compare them with any tasks that RBC wrote in the exercise.
 
 ### 2. The candidate improvements
 
 This part is about the coding agent. A version that was developed against a suite can do well on that suite for the wrong reasons. So, we also score each version on tasks that nobody tuned against.
 
-1. **RBC's choice.** RBC says which pull request it would merge, and why.
+1. **RBC's choice.** If RBC did the exercise, it says which pull request it would merge, and why.
 2. **A task that was held back.** LangChain gives each version a task that was not in the suite: the finding from this week's Harbor tasks, written as an analyst's issue.
 3. **A suite that nobody tuned against.** The three pull requests were developed against the `maintenance` suite. LangChain runs each version on a second suite with the same four issues and different hidden tests, and we compare the results with the first suite's.
 4. **The patch.** One version merges. Its patch for that finding ships as a new version of the sandbox image, and the credit memo agent's tasks run again on it.

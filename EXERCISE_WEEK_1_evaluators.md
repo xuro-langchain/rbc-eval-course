@@ -1,10 +1,10 @@
 # Week 1 exercise · Build evaluators and choose a fix
 
-LangChain gives this exercise on Monday, in session 1. RBC works on it during the week and shows the result on Friday, in session 3.
+On Friday, RBC shows the evaluators it has set up on its own agents, and how the agents' performance is tracking, and LangChain answers questions. This exercise is the backup: do it if you have nothing of your own to show, or if you want practice on the demo agents. LangChain goes through it on Monday, in session 1.
 
 In this exercise RBC plays the team that knows the credit rules. You take an idea for a check, build it as an evaluator, check its verdicts, and propose it to our fictional platform team, which reviews it before it applies to the agent. Then you use your evaluators to choose between three fixes to the agent.
 
-You don't have to finish every part. Bring what you have on Friday, and send LangChain your questions during the week.
+You don't have to finish every part. Send LangChain your questions during the week.
 
 Most of this exercise is in `pantheon-platform/`. The platform team decides which evaluations each agent has to pass, so the evaluators that run on an agent's traffic are defined there. The offline evaluators belong to the agent's team, and they are in `rbc-agents/`, next to the dataset that they score.
 
@@ -197,7 +197,7 @@ Try to decide from the scores first, and read the code of the three fixes afterw
 
 ## What to show on Friday
 
-Session 3 starts with RBC's demo of this exercise. A good demo covers:
+If you show this exercise in session 3, a good demo covers:
 
 - One evaluator that you built: the rule it checks, a run that it failed, and whether the memo was wrong
 - What changed after you reviewed its verdicts or aligned a judge
