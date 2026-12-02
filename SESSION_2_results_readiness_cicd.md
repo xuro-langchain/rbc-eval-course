@@ -23,6 +23,8 @@ A demo of the evaluators that you have set up on your own agents, and how the sc
 
 ## Agenda
 
+The session starts with RBC's demo, and its main parts are CI/CD and enterprise readiness, parts 4 and 5. Parts 1 to 3 are on the demo agent. LangChain goes through them if RBC used the demo agent, or if there is time. Part 4 uses the demo agent's three pull requests as its example in either case.
+
 ### RBC's demo
 
 RBC shows the evaluators it has set up on its own agents: which agents have them, what each one checks, and how the scores are tracking. LangChain answers questions. If RBC did the week 1 exercise instead, it shows that. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.

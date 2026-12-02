@@ -22,6 +22,8 @@ A demo of the evaluations that you have set up on your own agents, and how the s
 
 ## Agenda
 
+The session starts with RBC's demo, and its main parts are automations and Engine, parts 4 and 5. Parts 1 to 3 are on the demo agents. LangChain goes through them if RBC used the demo agents, or if there is time.
+
 ### RBC's demo
 
 RBC shows the evaluations it has set up on its own agents, and how the scores are tracking. LangChain answers questions. If RBC did the week 2 exercise instead, it shows that. If RBC has nothing to show, LangChain walks through the exercise with the answers it prepared.
