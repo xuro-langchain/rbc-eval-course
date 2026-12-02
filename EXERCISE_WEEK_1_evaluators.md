@@ -197,7 +197,7 @@ Try to decide from the scores first, and read the code of the three fixes afterw
 
 ## What to show on Friday
 
-If you show this exercise in session 2, a good demo covers:
+If you show this exercise in session 3, a good demo covers:
 
 - One evaluator that you built: the rule it checks, a run that it failed, and whether the memo was wrong
 - What changed after you reviewed its verdicts or aligned a judge
@@ -212,4 +212,4 @@ If you show this exercise in session 2, a good demo covers:
 - An automation keeps the alignment queue filled, so the judge is checked against new runs.
 - An evaluator reaches production through a reviewed pull request to the platform repository.
 
-Friday: [Session 2 · Results, enterprise readiness and CI/CD](SESSION_2_results_readiness_cicd.md)
+Friday: [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md)

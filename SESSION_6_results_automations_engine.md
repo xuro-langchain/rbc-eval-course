@@ -1,4 +1,4 @@
-# Session 4 · Results, automations and Engine
+# Session 6 · Results, automations and Engine
 
 Week 2, Friday. RBC shows the evaluations it has set up on its own agents and how performance is tracking, and LangChain answers questions. LangChain then presents the reference tasks and the candidates' scores, how Harbor tasks run in production, and how to automate evaluation improvements.
 

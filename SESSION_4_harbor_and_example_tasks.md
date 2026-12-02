@@ -1,4 +1,4 @@
-# Session 3 · Harbor and example tasks
+# Session 4 · Harbor and example tasks
 
 Week 2, Monday. LangChain presents and RBC follows along. At the end, LangChain goes through what RBC shows on Friday, and the backup exercise.
 
@@ -75,7 +75,7 @@ harbor/run.sh maintenance
 
 ## For Friday
 
-On Friday, in session 4, RBC shows the evaluations it has set up on its own agents, and how the agents' performance is tracking. LangChain answers questions. A good demo covers:
+On Friday, in session 6, RBC shows the evaluations it has set up on its own agents, and how the agents' performance is tracking. LangChain answers questions. A good demo covers:
 
 - Which agents have evaluators, and what each evaluator checks
 - How the scores are tracking, and one run that an evaluator failed
@@ -88,7 +88,7 @@ The backup is the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md), on the dem
 3. Tune each task, so that a failure is the agent's and not the task's.
 4. Compare three candidate improvements to the coding agent, and recommend one.
 
-Wednesday's session is with the LangSmith product team, so send LangChain your questions as they come up.
+Session 5, on Wednesday, is with the LangSmith product team, so send LangChain your questions as they come up.
 
 ## Recap
 
@@ -98,4 +98,4 @@ Wednesday's session is with the LangSmith product team, so send LangChain your q
 - A coding agent is graded on the code it leaves, with tests it never saw.
 - The gate certifies the coding agent from the checks of its Harbor suite.
 
-Next: your own evaluations, or the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md), then [Session 4 · Results, automations and Engine](SESSION_4_results_automations_engine.md) on Friday
+Next: your own evaluations, or the [week 2 exercise](EXERCISE_WEEK_2_harbor_tasks.md), then [Session 6 · Results, automations and Engine](SESSION_6_results_automations_engine.md) on Friday

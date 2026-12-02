@@ -1,6 +1,6 @@
 # Week 2 exercise · Write Harbor tasks and choose an improvement
 
-On Friday, RBC shows the evaluations it has set up on its own agents, and how the agents' performance is tracking, and LangChain answers questions. This exercise is the backup: do it if you have nothing of your own to show, or if you want practice on the demo agents. LangChain goes through it on Monday, in session 3.
+On Friday, RBC shows the evaluations it has set up on its own agents, and how the agents' performance is tracking, and LangChain answers questions. This exercise is the backup: do it if you have nothing of your own to show, or if you want practice on the demo agents. LangChain goes through it on Monday, in session 4.
 
 In this exercise RBC plays the team that owns the agent and writes tasks for it. You take a task from an idea to a pull request, and you check each task before you rely on its result. Then you choose between three improvements to the coding agent.
 
@@ -92,7 +92,7 @@ Write a Harbor task for the coding agent:
 
 ## What to show on Friday
 
-If you show this exercise in session 4, a good demo covers:
+If you show this exercise in session 6, a good demo covers:
 
 - One task that you wrote: the borrower, what a correct memo says, and what the agent did
 - A failure that you traced: whether the task or the agent was wrong, and how you could tell
@@ -104,4 +104,4 @@ If you show this exercise in session 4, a good demo covers:
 - A suite tells us about the cases it covers and nothing about the others.
 - A task needs tuning too. The oracle and the trace show if a failure is the task's or the agent's.
 
-Friday: [Session 4 · Results, automations and Engine](SESSION_4_results_automations_engine.md)
+Friday: [Session 6 · Results, automations and Engine](SESSION_6_results_automations_engine.md)

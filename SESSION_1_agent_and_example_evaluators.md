@@ -176,7 +176,7 @@ The backup exercise is to build evaluators that close these gaps.
 
 ## For Friday
 
-On Friday, in session 2, RBC shows the evaluators it has set up on its own agents, and how the agents' performance is tracking. LangChain answers questions. A good demo covers:
+On Friday, in session 3, RBC shows the evaluators it has set up on its own agents, and how the agents' performance is tracking. LangChain answers questions. A good demo covers:
 
 - Which agents have evaluators, and what each evaluator checks
 - How the scores are tracking, and one run that an evaluator failed
@@ -189,7 +189,7 @@ The backup is the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md), on the demo 
 3. Align the `fair_lending` judge with your own verdicts.
 4. Score three candidate fixes to the agent with your evaluators, and recommend one.
 
-Wednesday's session is with the LangSmith product team, so send LangChain your questions as they come up.
+Session 2, on Wednesday, is with the LangSmith product team, so send LangChain your questions as they come up.
 
 ## Recap
 
@@ -197,7 +197,7 @@ Wednesday's session is with the LangSmith product team, so send LangChain your q
 - An evaluator can read the memo alone, the memo and a reference, or the trajectory. It can be code or an LLM judge.
 - The agent's team owns the agent. The platform team owns the evaluations that the agent has to pass, which is why the evaluators are in `pantheon-platform/`.
 
-Next: your own evaluators, or the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md), then [Session 2 · Results, enterprise readiness and CI/CD](SESSION_2_results_readiness_cicd.md) on Friday
+Next: your own evaluators, or the [week 1 exercise](EXERCISE_WEEK_1_evaluators.md), then [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md) on Friday
 
 ## Appendix: the examples from a terminal
 

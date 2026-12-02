@@ -21,8 +21,8 @@ rbc-eval-course/           this repository: the course
 | Folder | What it is | When we work in it |
 |---|---|---|
 | `rbc-eval-course/`, this folder | The course. Nothing here runs in production | We read the session pages here, and run the worked examples in `examples/` |
-| [`rbc-agents/`](https://github.com/xuro-langchain/rbc-agents) | The two agents we evaluate: the credit memo agent, and the coding agent `creditlib-maintainer`. It belongs to the team that builds the agents | When we run or change an agent, score its experiments, or write Harbor tasks for it. Sessions 1, 3 and 4, and both exercises |
-| [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The rules an agent has to pass before production: the policy, the gate that CI runs, the required evaluators, and the roles and access rules. It belongs to the platform team | When we try a code evaluator on real runs and propose it, and when we read how the gate, access and automations are defined. Sessions 1, 2 and 4, and the week 1 exercise |
+| [`rbc-agents/`](https://github.com/xuro-langchain/rbc-agents) | The two agents we evaluate: the credit memo agent, and the coding agent `creditlib-maintainer`. It belongs to the team that builds the agents | When we run or change an agent, score its experiments, or write Harbor tasks for it. Sessions 1, 4 and 6, and both exercises |
+| [`pantheon-platform/`](https://github.com/xuro-langchain/rbc-pantheon-platform) | The rules an agent has to pass before production: the policy, the gate that CI runs, the required evaluators, and the roles and access rules. It belongs to the platform team | When we try a code evaluator on real runs and propose it, and when we read how the gate, access and automations are defined. Sessions 1, 3 and 6, and the week 1 exercise |
 
 A lot of the work also happens in LangSmith, in one shared workspace. Each session page says so where it does.
 
