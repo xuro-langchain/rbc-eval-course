@@ -1,4 +1,4 @@
-# Session 3 · Results, enterprise readiness and CI/CD
+# Session 2 · Results, enterprise readiness and CI/CD
 
 Week 1, Friday. RBC shows the evaluators it has set up on its own agents, and how the agents' performance is tracking, and LangChain answers questions. LangChain then presents the reference evaluators and the candidates' scores, and how to productionize the flow.
 
@@ -94,4 +94,4 @@ After `terraform apply`, the gate's table for the credit memo agent has one more
 - Access depends on role and environment, and it is defined in code.
 - Production needs a certified version and a person's approval.
 
-Next: [Session 4 · Harbor and example tasks](SESSION_4_harbor_and_example_tasks.md)
+Next: [Session 3 · Harbor and example tasks](SESSION_3_harbor_and_example_tasks.md)

@@ -1,4 +1,4 @@
-"""Add your evaluators' scores to the candidates' experiments: the exercise for session 3.
+"""Add your evaluators' scores to the candidates' experiments: part 6 of the week 1 exercise.
 
     uv run --env-file .env python ../examples/score_candidates.py       In pantheon-platform/
     uv run --env-file .env python ../examples/score_candidates.py priya   The same, for the evaluators in proposed/priya/
