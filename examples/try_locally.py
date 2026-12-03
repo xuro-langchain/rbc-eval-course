@@ -18,7 +18,7 @@ import textwrap
 import warnings
 from types import SimpleNamespace
 
-from langsmith import Client
+from langsmith import Client, tracing_context
 from pydantic import create_model
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "rbc-agents" / "src"))
@@ -71,7 +71,8 @@ def try_judge(path: pathlib.Path, runs: list) -> None:
     Verdict = create_model("Verdict", **{key: (bool, ...), "comment": (str, ...)})
     judge = build_judge_model().with_structured_output(Verdict)
     memos = [json.dumps(run.outputs["structured_response"], indent=2) for run in runs]
-    verdicts = judge.batch([prompt.replace("{{memo}}", memo) for memo in memos], config={"max_concurrency": 4})
+    with tracing_context(enabled=False):   # No trace of the judge's calls in the agent's Local environment.
+        verdicts = judge.batch([prompt.replace("{{memo}}", memo) for memo in memos], config={"max_concurrency": 4})
     for run, verdict in zip(runs, verdicts):
         print(f"{run.id}: {getattr(verdict, key)}. {verdict.comment}")
     print(f"{key}: {sum(getattr(v, key) for v in verdicts)} of {len(verdicts)} pass")
